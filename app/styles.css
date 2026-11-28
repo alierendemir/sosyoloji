@@ -300,3 +300,6 @@ input.girdi, select.girdi, textarea.girdi {
 .yn-satir { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
 .yn-durum { font-size: .75rem; padding: 2px 8px; border-radius: 999px; background: var(--yuzey-2); }
 .yn-ozet { background: var(--yuzey-2); border-radius: 10px; padding: 10px; font-size: .85rem; overflow-wrap: anywhere; }
+.kt-ikili > * { min-width: 0; }
+.kt-ikili .girdi { min-width: 0; max-width: 100%; }
+input[type="date"].girdi { -webkit-appearance: none; appearance: none; min-height: 44px; }

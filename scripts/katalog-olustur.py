@@ -284,6 +284,7 @@ def main():
     print(f"\n{len(katalog['kuramcilar'])} kuramcı, {len(katalog['eserler'])} eser, "
           f"{sum(len(e['baskilar']) for e in katalog['eserler'])} Türkçe baskı yazıldı.")
     print(f"{len(rapor)} uyarı: scripts/katalog-rapor.txt")
+    subprocess.run([sys.executable, os.path.join(KOK, "scripts", "katalog-duzenle.py")], check=True)
 
 
 if __name__ == "__main__":
