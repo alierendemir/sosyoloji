@@ -15,6 +15,16 @@ Eklenen iller: 01 Adana (16 Kasım 2026), 02 Adıyaman (23 Kasım 2026). Sırada
 Haftanın makaleleri: Mutlu (2026) merkez-çevre ve yeni orta sınıf (16 Kasım), Güler (2025) kırsal gettolar (23 Kasım).
 Haftanın kitapları: Berger ve Luckmann, Gerçekliğin Sosyal İnşası (16 Kasım), Goffman, Günlük Yaşamda Benliğin Sunumu (23 Kasım).
 
+## Kütüphane
+
+Sürüm 2.0 ile Sosyoloji Kütüphanesi eklendi (#/kutuphane). Katalog Open Library verisinden üretildi (`scripts/katalog-olustur.py`).
+
+Genişletme sırası:
+- Katalogda Türkçe baskısı görünmeyen klasiklerin (Durkheim, Goffman, Mead, Parsons, Merton, Mills, Butler, Marcuse, Becker gibi) Türkçe baskılarını DergiPark kitap incelemeleri ya da yayınevi katalogları üzerinden doğrulayıp `"elle": true` ile eklemek
+- Her kuramcının daha az bilinen eserlerini tohum listesine (`scripts/kutuphane-tohum.py`) eklemek
+- Önemli eserlere kısa Türkçe açıklama yazmak (`aciklama` alanı)
+- Yeni kuramcılar: Hannah Arendt, Pitirim Sorokin, Alfred Schütz, Harold Garfinkel, Simone de Beauvoir, Stuart Hall, Richard Sennett, Hartmut Rosa, Sabri F. Ülgener
+
 ## Sıradakiler
 
 1. Mübeccel Kıray (Türk sosyolojisi, kent ve tampon kurumlar)

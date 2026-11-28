@@ -1,0 +1,41 @@
+name: Haftalık kitap taraması
+
+# Her pazartesi Open Library kataloğunda yeni sosyoloji kitaplarını ve kuramcıların yeni
+# Türkçe baskılarını arar. Bulduklarını app/data/kutuphane/adaylar.json dosyasına
+# "beklemede" olarak yazar. Kataloğa ekleme yönetici panelindeki onayla yapılır.
+
+on:
+  schedule:
+    - cron: "23 4 * * 1"   # pazartesi 04.23 UTC (07.23 Türkiye saati)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kitap-tarama
+  cancel-in-progress: false
+
+jobs:
+  tara:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Kitapları tara
+        env:
+          GOOGLE_BOOKS_KEY: ${{ secrets.GOOGLE_BOOKS_KEY }}
+        run: node scripts/kitap-tarama.mjs
+      - name: Sonuçları kaydet
+        run: |
+          if git diff --quiet -- app/data/kutuphane/adaylar.json; then
+            echo "Yeni aday yok."
+            exit 0
+          fi
+          git config user.name "kitap-tarama"
+          git config user.email "kitap-tarama@users.noreply.github.com"
+          git add app/data/kutuphane/adaylar.json
+          git commit -m "Haftalık kitap taraması: yeni adaylar"
+          git push

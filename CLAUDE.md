@@ -10,12 +10,22 @@ Bu depo Ali Eren Demir'in "Sosyoloji Cebimde" uygulamasıdır. Yeni bir oturumda
 - Sosyal medya: Instagram https://www.instagram.com/sosyolojikdusun/ , YouTube https://www.youtube.com/@sosyolojikdusun
 - Galaxy Store dosyaları: `magaza/`
 
+## Sosyoloji Kütüphanesi (#/kutuphane)
+- Katalog: `app/data/kutuphane/katalog.json` (gruplar, kuramcılar, eserler, baskılar). Uygulama `app/kutuphane.js` ile okur.
+- Veri modeli: bir **eser** bir kez kaydedilir (özgün ad, dil, ilk yayın yılı, kuramcılar). Türkçe çeviriler ve yeni baskılar eserin `baskilar` listesinde ayrı kayıtlardır (yayınevi, yıl, ISBN, sayfa, çevirmen, kaynak, doğrulama tarihi). Aynı ISBN iki kez eklenmez.
+- Katalog `scripts/katalog-olustur.py` ile Open Library'den üretilir. Tohum verisi `scripts/kutuphane-tohum.py`. Betik yalnızca Open Library'de bulunan eserleri ekler, bulunamayanları `scripts/katalog-rapor.txt` dosyasına yazar. `"elle": true` işaretli eser ve kuramcılar yeniden üretimde korunur.
+- Kişisel kitaplık (raflar, tarihler, ilerleme, puan, değerlendirme, notlar, yıllık hedef) yalnızca cihazdaki `localStorage` içinde `kitaplik` anahtarında tutulur. Profil sayfasında yedek indirme ve geri yükleme vardır. Kullanıcı hesabı ya da sunucu yoktur.
+- Haftalık tarama: `.github/workflows/kitap-tarama.yml` her pazartesi `scripts/kitap-tarama.mjs` betiğini çalıştırır. Bulunan kitaplar `app/data/kutuphane/adaylar.json` dosyasına `beklemede` olarak yazılır ve kataloğa girmez. Google Books için anahtar gerekiyorsa GitHub secret `GOOGLE_BOOKS_KEY` kullanılır, ön yüz koduna anahtar yazılmaz.
+- Yönetici paneli: `#/yonetim` (`app/yonetim.js`). Yönetici kendi GitHub fine-grained anahtarıyla (yalnızca bu depo, Contents okuma-yazma) giriş yapar. Panel kuramcı ve kitap düzenler, kapak yükler (`app/kapaklar/`), tarama adaylarını onaylar ya da reddeder ve `katalog.json` ile `adaylar.json` dosyalarını main dalına kaydeder.
+- Claude kataloğa doğrudan kitap eklerken de aynı kural geçerlidir: künye bir kaynaktan doğrulanır, kayda `kaynak` ve `dogrulama` yazılır, kayıt `"elle": true` ile işaretlenir.
+
 ## Kullanıcının isteği
 - Güncellemeler kendiliğinden yayınlansın. Testler geçince PR açılır ve Claude birleştirir (`merge_pull_request`, tam 40 karakterlik head SHA ile).
 - Her hafta: haftanın makalesi, haftanın kitabı, plaka sırasıyla bir ilin tarihsel sosyolojisi, mümkünse yeni bir kuramcı ve uygulamadaki hataların düzeltilmesi.
 - Sıradaki il, kuramcı ve eklenenler listesi `GELISTIRME_PLANI.md` içinde.
 
 ## Haftalık güncelleme adımları
+0. **Kütüphane:** Haftanın kitabı katalogda yoksa doğrulanmış Türkçe baskısıyla birlikte `katalog.json` dosyasına da ekle (`"elle": true`, `yeniHafta` alanına haftanın tarihi). `adaylar.json` dosyasındaki bekleyen adayları onaylama, bu yöneticinin kararıdır. İstersen adayların künyesini kontrol edip PR açıklamasında yöneticiye not düş.
 1. Güncel `main` dalını al. `GELISTIRME_PLANI.md` ve `app/data/haftalik.js` dosyalarını oku. Haftanın tarihi o haftanın pazartesisidir. Bu tarihli kayıt varsa haftalık içerik ekleme.
 2. **Haftanın makalesi:** `makaleler.js` dosyasına ekle, `haftalik.js` → `makaleler` dizisinin sonuna `{ hafta, url, neden, kavramlar, sorular }` yaz.
 3. **Haftanın kitabı:** Türkçe baskının künyesini (çevirmen, yayınevi, yıl, ISBN) DergiPark'taki bir kitap incelemesinin ilk sayfasından doğrula. `haftalik.js` → `kitaplar` dizisine Goffman kaydının yapısıyla ekle.
