@@ -1,1 +1,804 @@
-{"sonTarama": null, "adaylar": []}
+{
+ "sonTarama": "2026-11-28",
+ "adaylar": [
+  {
+   "id": "/works/OL45905271W",
+   "tur": "yeni-kitap",
+   "oneri": {
+    "ad": "UZAY, DOĞA VE TOPLUM BAĞLAMINDA TOPLUMSAL KURUMLAR",
+    "yazarlar": [],
+    "dil": "tr",
+    "yayinevi": "Ases Yayınevi",
+    "yil": 2026,
+    "isbn": "6258956114",
+    "sayfa": null,
+    "kapak": 15247608,
+    "olEser": "/works/OL45905271W",
+    "konular": [
+     "Social institutions",
+     "Society",
+     "Nature",
+     "Space",
+     "Sociology",
+     "Social structure"
+    ]
+   },
+   "eslesenKuramci": "",
+   "eslesenEser": "",
+   "kaynak": {
+    "ad": "Open Library",
+    "url": "https://openlibrary.org/works/OL45905271W"
+   },
+   "bulunma": "2026-11-28",
+   "durum": "beklemede"
+  },
+  {
+   "id": "/works/OL45151778W",
+   "tur": "yeni-kitap",
+   "oneri": {
+    "ad": "Strength in Unity",
+    "yazarlar": [
+     "Brad H. Wright"
+    ],
+    "dil": "en",
+    "yayinevi": "University of Alabama Press",
+    "yil": 2026,
+    "isbn": "0817395997",
+    "sayfa": null,
+    "kapak": null,
+    "olEser": "/works/OL45151778W",
+    "konular": [
+     "Mexico, history",
+     "Sociology, urban",
+     "Human rights",
+     "Women's studies",
+     "History"
+    ]
+   },
+   "eslesenKuramci": "",
+   "eslesenEser": "",
+   "kaynak": {
+    "ad": "Open Library",
+    "url": "https://openlibrary.org/works/OL45151778W"
+   },
+   "bulunma": "2026-11-28",
+   "durum": "beklemede"
+  },
+  {
+   "id": "/works/OL45151904W",
+   "tur": "yeni-kitap",
+   "oneri": {
+    "ad": "Becoming ProGrace",
+    "yazarlar": [
+     "Angela Weszely"
+    ],
+    "dil": "en",
+    "yayinevi": "InterVarsity Press",
+    "yil": 2026,
+    "isbn": "9781514011683",
+    "sayfa": null,
+    "kapak": null,
+    "olEser": "/works/OL45151904W",
+    "konular": [
+     "Sociology"
+    ]
+   },
+   "eslesenKuramci": "",
+   "eslesenEser": "",
+   "kaynak": {
+    "ad": "Open Library",
+    "url": "https://openlibrary.org/works/OL45151904W"
+   },
+   "bulunma": "2026-11-28",
+   "durum": "beklemede"
+  },
+  {
+   "id": "/works/OL45147868W",
+   "tur": "yeni-kitap",
+   "oneri": {
+    "ad": "Magical Mind",
+    "yazarlar": [
+     "Susan Greenwood"
+    ],
+    "dil": "en",
+    "yayinevi": "Palgrave Macmillan",
+    "yil": 2026,
+    "isbn": "3032067278",
+    "sayfa": null,
+    "kapak": null,
+    "olEser": "/works/OL45147868W",
+    "konular": [
+     "Religion",
+     "Religion and sociology"
+    ]
+   },
+   "eslesenKuramci": "",
+   "eslesenEser": "",
+   "kaynak": {
+    "ad": "Open Library",
+    "url": "https://openlibrary.org/works/OL45147868W"
+   },
+   "bulunma": "2026-11-28",
+   "durum": "beklemede"
+  },
+  {
+   "id": "/works/OL45147869W",
+   "tur": "yeni-kitap",
+   "oneri": {
+    "ad": "Culture and Society",
+    "yazarlar": [
+     "Bruce Cohen",
+     "Cameron Lawrence",
+     "Anisha Sankar",
+     "Jessica Terruhn"
+    ],
+    "dil": "en",
+    "yayinevi": "Palgrave Macmillan",
+    "yil": 2026,
+    "isbn": "3032075548",
+    "sayfa": null,
+    "kapak": null,
+    "olEser": "/works/OL45147869W",
+    "konular": [
+     "Sociology",
+     "Popular culture",
+     "Social sciences"
+    ]
+   },
+   "eslesenKuramci": "",
+   "eslesenEser": "",
+   "kaynak": {
+    "ad": "Open Library",
+    "url": "https://openlibrary.org/works/OL45147869W"
+   },
+   "bulunma": "2026-11-28",
+   "durum": "beklemede"
+  },
+  {
+   "id": "/works/OL45147920W",
+   "tur": "yeni-kitap",
+   "oneri": {
+    "ad": "Learning from the High Priestess",
+    "yazarlar": [
+     "Ann Cvetkovich"
+    ],
+    "dil": "en",
+    "yayinevi": "Duke University Press",
+    "yil": 2026,
+    "isbn": "1478034297",
+    "sayfa": null,
+    "kapak": null,
+    "olEser": "/works/OL45147920W",
+    "konular": [
+     "Ethnopsychology",
+     "Sociology of disability",
+     "Feminism"
+    ]
+   },
+   "eslesenKuramci": "",
+   "eslesenEser": "",
+   "kaynak": {
+    "ad": "Open Library",
+    "url": "https://openlibrary.org/works/OL45147920W"
+   },
+   "bulunma": "2026-11-28",
+   "durum": "beklemede"
+  },
+  {
+   "id": "/works/OL45147954W",
+   "tur": "yeni-kitap",
+   "oneri": {
+    "ad": "Economics of Cybercrime",
+    "yazarlar": [
+     "Piotr Szymon Wisniewski"
+    ],
+    "dil": "en",
+    "yayinevi": "Routledge",
+    "yil": 2026,
+    "isbn": "1041133545",
+    "sayfa": null,
+    "kapak": null,
+    "olEser": "/works/OL45147954W",
+    "konular": [
+     "Sociology"
+    ]
+   },
+   "eslesenKuramci": "",
+   "eslesenEser": "",
+   "kaynak": {
+    "ad": "Open Library",
+    "url": "https://openlibrary.org/works/OL45147954W"
+   },
+   "bulunma": "2026-11-28",
+   "durum": "beklemede"
+  },
+  {
+   "id": "/works/OL45147957W",
+   "tur": "yeni-kitap",
+   "oneri": {
+    "ad": "State Evolution and Governance in Ancient China",
+    "yazarlar": [
+     "Xu Yong"
+    ],
+    "dil": "en",
+    "yayinevi": "Taylor & Francis Group",
+    "yil": 2026,
+    "isbn": "9781040884560",
+    "sayfa": null,
+    "kapak": null,
+    "olEser": "/works/OL45147957W",
+    "konular": [
+     "Political science, history",
+     "Sociology"
+    ]
+   },
+   "eslesenKuramci": "",
+   "eslesenEser": "",
+   "kaynak": {
+    "ad": "Open Library",
+    "url": "https://openlibrary.org/works/OL45147957W"
+   },
+   "bulunma": "2026-11-28",
+   "durum": "beklemede"
+  },
+  {
+   "id": "/works/OL45147978W",
+   "tur": "yeni-kitap",
+   "oneri": {
+    "ad": "Pubs for the People",
+    "yazarlar": [
+     "Sivamohan Valluvan",
+     "Amit Singh"
+    ],
+    "dil": "en",
+    "yayinevi": "Manchester University Press",
+    "yil": 2026,
+    "isbn": "1526194546",
+    "sayfa": null,
+    "kapak": null,
+    "olEser": "/works/OL45147978W",
+    "konular": [
+     "Sociology",
+     "Social history",
+     "Popular culture"
+    ]
+   },
+   "eslesenKuramci": "",
+   "eslesenEser": "",
+   "kaynak": {
+    "ad": "Open Library",
+    "url": "https://openlibrary.org/works/OL45147978W"
+   },
+   "bulunma": "2026-11-28",
+   "durum": "beklemede"
+  },
+  {
+   "id": "/works/OL45148182W",
+   "tur": "yeni-kitap",
+   "oneri": {
+    "ad": "Peasants",
+    "yazarlar": [
+     "Maryam Aslany"
+    ],
+    "dil": "en",
+    "yayinevi": "Bloomsbury Publishing Plc",
+    "yil": 2026,
+    "isbn": "9781526654786",
+    "sayfa": null,
+    "kapak": null,
+    "olEser": "/works/OL45148182W",
+    "konular": [
+     "Sociology"
+    ]
+   },
+   "eslesenKuramci": "",
+   "eslesenEser": "",
+   "kaynak": {
+    "ad": "Open Library",
+    "url": "https://openlibrary.org/works/OL45148182W"
+   },
+   "bulunma": "2026-11-28",
+   "durum": "beklemede"
+  },
+  {
+   "id": "/works/OL45148249W",
+   "tur": "yeni-kitap",
+   "oneri": {
+    "ad": "Educating Young People for a Sustainable Future",
+    "yazarlar": [
+     "Erika Cudworth",
+     "Rachel Delta Higdon"
+    ],
+    "dil": "en",
+    "yayinevi": "Emerald Publishing Limited",
+    "yil": 2026,
+    "isbn": "183662025X",
+    "sayfa": null,
+    "kapak": null,
+    "olEser": "/works/OL45148249W",
+    "konular": [
+     "Discrimination",
+     "Inclusive education",
+     "Sociology"
+    ]
+   },
+   "eslesenKuramci": "",
+   "eslesenEser": "",
+   "kaynak": {
+    "ad": "Open Library",
+    "url": "https://openlibrary.org/works/OL45148249W"
+   },
+   "bulunma": "2026-11-28",
+   "durum": "beklemede"
+  },
+  {
+   "id": "/works/OL45148463W",
+   "tur": "yeni-kitap",
+   "oneri": {
+    "ad": "Ukrainian Society During Wartime",
+    "yazarlar": [
+     "Alberto Veira-Ramos",
+     "Kateryna Ivashchenko",
+     "Tetiana Liubyva"
+    ],
+    "dil": "en",
+    "yayinevi": "Palgrave Macmillan",
+    "yil": 2026,
+    "isbn": "9783031978401",
+    "sayfa": null,
+    "kapak": null,
+    "olEser": "/works/OL45148463W",
+    "konular": [
+     "Europe, politics and government",
+     "Sociology"
+    ]
+   },
+   "eslesenKuramci": "",
+   "eslesenEser": "",
+   "kaynak": {
+    "ad": "Open Library",
+    "url": "https://openlibrary.org/works/OL45148463W"
+   },
+   "bulunma": "2026-11-28",
+   "durum": "beklemede"
+  },
+  {
+   "id": "/works/OL45153810W",
+   "tur": "yeni-kitap",
+   "oneri": {
+    "ad": "Approaching the Geopolitics of Islamophobia",
+    "yazarlar": [
+     "Erdag Göknar"
+    ],
+    "dil": "en",
+    "yayinevi": "Carolina Academic Press",
+    "yil": 2026,
+    "isbn": "9781531034016",
+    "sayfa": null,
+    "kapak": null,
+    "olEser": "/works/OL45153810W",
+    "konular": [
+     "History",
+     "Sociology",
+     "Religion",
+     "Human rights"
+    ]
+   },
+   "eslesenKuramci": "",
+   "eslesenEser": "",
+   "kaynak": {
+    "ad": "Open Library",
+    "url": "https://openlibrary.org/works/OL45153810W"
+   },
+   "bulunma": "2026-11-28",
+   "durum": "beklemede"
+  },
+  {
+   "id": "/works/OL45152820W",
+   "tur": "yeni-kitap",
+   "oneri": {
+    "ad": "War Communism As Revolution",
+    "yazarlar": [
+     "Frederick Corney"
+    ],
+    "dil": "en",
+    "yayinevi": "BRILL",
+    "yil": 2026,
+    "isbn": "9004765301",
+    "sayfa": null,
+    "kapak": null,
+    "olEser": "/works/OL45152820W",
+    "konular": [
+     "History",
+     "Sociology",
+     "Economics"
+    ]
+   },
+   "eslesenKuramci": "",
+   "eslesenEser": "",
+   "kaynak": {
+    "ad": "Open Library",
+    "url": "https://openlibrary.org/works/OL45152820W"
+   },
+   "bulunma": "2026-11-28",
+   "durum": "beklemede"
+  },
+  {
+   "id": "/works/OL45147583W",
+   "tur": "yeni-kitap",
+   "oneri": {
+    "ad": "Incarcerating First Nations Women",
+    "yazarlar": [
+     "Megan Beatrice"
+    ],
+    "dil": "en",
+    "yayinevi": "Springer",
+    "yil": 2026,
+    "isbn": "9789819540129",
+    "sayfa": null,
+    "kapak": null,
+    "olEser": "/works/OL45147583W",
+    "konular": [
+     "Gender identity",
+     "Social sciences",
+     "Sociology",
+     "Criminology"
+    ]
+   },
+   "eslesenKuramci": "",
+   "eslesenEser": "",
+   "kaynak": {
+    "ad": "Open Library",
+    "url": "https://openlibrary.org/works/OL45147583W"
+   },
+   "bulunma": "2026-11-28",
+   "durum": "beklemede"
+  },
+  {
+   "id": "/works/OL45155268W",
+   "tur": "yeni-kitap",
+   "oneri": {
+    "ad": "Sociological Transformations in Digital Urban Environments",
+    "yazarlar": [
+     "Mohd Taib Dora",
+     "Harifuddin Harifuddin"
+    ],
+    "dil": "en",
+    "yayinevi": "IGI Global Scientific Publishing",
+    "yil": 2026,
+    "isbn": "9798337378923",
+    "sayfa": null,
+    "kapak": null,
+    "olEser": "/works/OL45155268W",
+    "konular": [
+     "Sociology, urban"
+    ]
+   },
+   "eslesenKuramci": "",
+   "eslesenEser": "",
+   "kaynak": {
+    "ad": "Open Library",
+    "url": "https://openlibrary.org/works/OL45155268W"
+   },
+   "bulunma": "2026-11-28",
+   "durum": "beklemede"
+  },
+  {
+   "id": "/works/OL45032585W",
+   "tur": "yeni-kitap",
+   "oneri": {
+    "ad": "Affected by Rape",
+    "yazarlar": [
+     "Rebecca Helman"
+    ],
+    "dil": "en",
+    "yayinevi": "Routledge, Chapman & Hall, Incorporated",
+    "yil": 2026,
+    "isbn": "1032751401",
+    "sayfa": null,
+    "kapak": null,
+    "olEser": "/works/OL45032585W",
+    "konular": [
+     "Sociology"
+    ]
+   },
+   "eslesenKuramci": "",
+   "eslesenEser": "",
+   "kaynak": {
+    "ad": "Open Library",
+    "url": "https://openlibrary.org/works/OL45032585W"
+   },
+   "bulunma": "2026-11-28",
+   "durum": "beklemede"
+  },
+  {
+   "id": "/works/OL45148599W",
+   "tur": "yeni-kitap",
+   "oneri": {
+    "ad": "Teaching and Making Peace in Every Relationship",
+    "yazarlar": [
+     "Laura L. Finley"
+    ],
+    "dil": "en",
+    "yayinevi": "Emerald Publishing Limited",
+    "yil": 2026,
+    "isbn": "9781806869626",
+    "sayfa": null,
+    "kapak": null,
+    "olEser": "/works/OL45148599W",
+    "konular": [
+     "Violence",
+     "Sociology",
+     "Gender identity"
+    ]
+   },
+   "eslesenKuramci": "",
+   "eslesenEser": "",
+   "kaynak": {
+    "ad": "Open Library",
+    "url": "https://openlibrary.org/works/OL45148599W"
+   },
+   "bulunma": "2026-11-28",
+   "durum": "beklemede"
+  },
+  {
+   "id": "/works/OL45148614W",
+   "tur": "yeni-kitap",
+   "oneri": {
+    "ad": "Introduction to Platform Economy in India",
+    "yazarlar": [
+     "Jillet Sarah Sam",
+     "Shriram Venkatraman",
+     "Rajorshi Ray"
+    ],
+    "dil": "en",
+    "yayinevi": "Emerald Publishing Limited",
+    "yil": 2026,
+    "isbn": "1836088779",
+    "sayfa": null,
+    "kapak": null,
+    "olEser": "/works/OL45148614W",
+    "konular": [
+     "Mass media",
+     "Sociology"
+    ]
+   },
+   "eslesenKuramci": "",
+   "eslesenEser": "",
+   "kaynak": {
+    "ad": "Open Library",
+    "url": "https://openlibrary.org/works/OL45148614W"
+   },
+   "bulunma": "2026-11-28",
+   "durum": "beklemede"
+  },
+  {
+   "id": "/works/OL45148802W",
+   "tur": "yeni-kitap",
+   "oneri": {
+    "ad": "Police Reform",
+    "yazarlar": [
+     "Nathan W. Pino"
+    ],
+    "dil": "en",
+    "yayinevi": "Routledge, Chapman & Hall, Incorporated",
+    "yil": 2026,
+    "isbn": "9781032546445",
+    "sayfa": null,
+    "kapak": null,
+    "olEser": "/works/OL45148802W",
+    "konular": [
+     "Sociology"
+    ]
+   },
+   "eslesenKuramci": "",
+   "eslesenEser": "",
+   "kaynak": {
+    "ad": "Open Library",
+    "url": "https://openlibrary.org/works/OL45148802W"
+   },
+   "bulunma": "2026-11-28",
+   "durum": "beklemede"
+  },
+  {
+   "id": "/works/OL35792266W",
+   "tur": "yeni-kitap",
+   "oneri": {
+    "ad": "Waterhole Economies",
+    "yazarlar": [
+     "Samuel Layne"
+    ],
+    "dil": "en",
+    "yayinevi": "Maijaipress.com",
+    "yil": 2025,
+    "isbn": "9781733755559",
+    "sayfa": null,
+    "kapak": 15216920,
+    "olEser": "/works/OL35792266W",
+    "konular": [
+     "Economics",
+     "World history",
+     "Cultural And Social Anthropology",
+     "Ancient History",
+     "Economic history"
+    ]
+   },
+   "eslesenKuramci": "",
+   "eslesenEser": "",
+   "kaynak": {
+    "ad": "Open Library",
+    "url": "https://openlibrary.org/works/OL35792266W"
+   },
+   "bulunma": "2026-11-28",
+   "durum": "beklemede"
+  },
+  {
+   "id": "/works/OL42399939W",
+   "tur": "yeni-kitap",
+   "oneri": {
+    "ad": "Horror in Classical Antiquity and Beyond",
+    "yazarlar": [
+     "Chiara Thumiger",
+     "George Kazantzidis"
+    ],
+    "dil": "en",
+    "yayinevi": "Bloomsbury Publishing Plc",
+    "yil": 2025,
+    "isbn": "1350380644",
+    "sayfa": null,
+    "kapak": null,
+    "olEser": "/works/OL42399939W",
+    "konular": [
+     "Classical philology",
+     "Classical literature",
+     "Essays",
+     "Horror in literature",
+     "Human body in literature",
+     "Classical history / classical civilisation",
+     "Cultural studies"
+    ]
+   },
+   "eslesenKuramci": "",
+   "eslesenEser": "",
+   "kaynak": {
+    "ad": "Open Library",
+    "url": "https://openlibrary.org/works/OL42399939W"
+   },
+   "bulunma": "2026-11-28",
+   "durum": "beklemede"
+  },
+  {
+   "id": "/works/OL45018134W",
+   "tur": "yeni-kitap",
+   "oneri": {
+    "ad": "A field guide to cross-cultural research on childhood learning",
+    "yazarlar": [
+     "Sheina Lew-Leivy",
+     "Stephen Asatsa",
+     "Open Book Publishers"
+    ],
+    "dil": "en",
+    "yayinevi": "Open Book Publishers",
+    "yil": 2025,
+    "isbn": "1805114689",
+    "sayfa": null,
+    "kapak": null,
+    "olEser": "/works/OL45018134W",
+    "konular": [
+     "Child development",
+     "Research",
+     "Cross-cultural studies",
+     "Child psychology",
+     "Psychology",
+     "Moral and ethical aspects"
+    ]
+   },
+   "eslesenKuramci": "",
+   "eslesenEser": "",
+   "kaynak": {
+    "ad": "Open Library",
+    "url": "https://openlibrary.org/works/OL45018134W"
+   },
+   "bulunma": "2026-11-28",
+   "durum": "beklemede"
+  },
+  {
+   "id": "/works/OL44994490W",
+   "tur": "yeni-kitap",
+   "oneri": {
+    "ad": "Breaking the Simulation: An Ancient Path Back to Reality",
+    "yazarlar": [
+     "W. Peter Howell"
+    ],
+    "dil": "en",
+    "yayinevi": "Ariadyne Press Inc",
+    "yil": 2026,
+    "isbn": "9798993093413",
+    "sayfa": null,
+    "kapak": 15178882,
+    "olEser": "/works/OL44994490W",
+    "konular": [
+     "Simulation",
+     "Social psychology",
+     "Social isolation",
+     "Technology and society",
+     "Human behavior",
+     "Cultural criticism",
+     "Digital culture",
+     "Social aspects of Fear",
+     "Social philosophy",
+     "Self-help techniques",
+     "Psychology"
+    ]
+   },
+   "eslesenKuramci": "",
+   "eslesenEser": "",
+   "kaynak": {
+    "ad": "Open Library",
+    "url": "https://openlibrary.org/works/OL44994490W"
+   },
+   "bulunma": "2026-11-28",
+   "durum": "beklemede"
+  },
+  {
+   "id": "/works/OL45148559W",
+   "tur": "yeni-kitap",
+   "oneri": {
+    "ad": "Psychology of Social Identity",
+    "yazarlar": [
+     "Rosalyn H. Shute"
+    ],
+    "dil": "en",
+    "yayinevi": "Taylor & Francis Group",
+    "yil": 2026,
+    "isbn": "1040934412",
+    "sayfa": null,
+    "kapak": null,
+    "olEser": "/works/OL45148559W",
+    "konular": [
+     "Life cycle, human",
+     "Social psychology",
+     "Bullying",
+     "Personality"
+    ]
+   },
+   "eslesenKuramci": "",
+   "eslesenEser": "",
+   "kaynak": {
+    "ad": "Open Library",
+    "url": "https://openlibrary.org/works/OL45148559W"
+   },
+   "bulunma": "2026-11-28",
+   "durum": "beklemede"
+  },
+  {
+   "id": "/works/OL45782871W",
+   "tur": "yeni-kitap",
+   "oneri": {
+    "ad": "Concise Introduction to Moral Psychology",
+    "yazarlar": [
+     "Bertram F. Malle"
+    ],
+    "dil": "en",
+    "yayinevi": "Elgar Publishing Limited, Edward",
+    "yil": 2026,
+    "isbn": "1035326620",
+    "sayfa": null,
+    "kapak": null,
+    "olEser": "/works/OL45782871W",
+    "konular": [
+     "Ethics",
+     "Social psychology"
+    ]
+   },
+   "eslesenKuramci": "",
+   "eslesenEser": "",
+   "kaynak": {
+    "ad": "Open Library",
+    "url": "https://openlibrary.org/works/OL45782871W"
+   },
+   "bulunma": "2026-11-28",
+   "durum": "beklemede"
+  }
+ ]
+}
