@@ -141,6 +141,7 @@
       buHaftaBlok() +
       '<div class="bolum"><h2>Günün kavramı</h2><a class="kart kart-link" href="#/kavram/' + g.id + '"><h3>' + esc(g.ad) + '</h3><p class="kucuk" style="margin:0">' + esc(g.tanim) + "</p></a></div>" +
       '<div class="izgara">' +
+      '<a class="kutucuk" href="#/kutuphane"><b>Kütüphane</b><span>Kuramcıların kitapları ve okuma takibin</span></a>' +
       '<a class="kutucuk" href="#/kavramlar"><b>' + KV.length + ' kavram</b><span>Tanım, örnek ve kullanım önerisi</span></a>' +
       '<a class="kutucuk" href="#/kuramcilar"><b>' + KR.length + ' kuramcı</b><span>Fikirler, eserler ve Türkçe kaynaklar</span></a>' +
       '<a class="kutucuk" href="#/makaleler"><b>' + MK.length + ' makale</b><span>Künyesi doğrulanmış Türkçe çalışmalar</span></a>' +
@@ -485,11 +486,11 @@
       "<li>" + KR.length + " kuramcı için temel fikirler, eserler ve tez önerileri</li>" +
       "<li>" + MK.length + " Türkçe makale (künyeler DergiPark üzerindeki makale sayfalarından doğrulanmıştır)</li>" +
       "<li>Kısa testler, dört sosyoloji oyunu, tez yazım rehberi ve APA atıf oluşturucu</li></ul></div>" +
-      '<div class="bolum"><h2>Gizlilik</h2><p>Uygulama hiçbir kişisel veri toplamaz, hesap istemez ve reklam içermez. Okuma listen ve test sonucun yalnızca cihazındaki tarayıcı belleğinde tutulur ve hiçbir sunucuya gönderilmez. Makale bağlantılarına dokunduğunda ilgili dergi sayfası tarayıcında açılır.</p>' +
+      '<div class="bolum"><h2>Gizlilik</h2><p>Uygulama hiçbir kişisel veri toplamaz, hesap istemez ve reklam içermez. Okuma listen, test sonucun ve kütüphanedeki kitaplığın yalnızca cihazındaki tarayıcı belleğinde tutulur ve hiçbir sunucuya gönderilmez. Kitap kapakları Open Library\'nin kapak servisinden yüklenir. Makale bağlantılarına dokunduğunda ilgili dergi sayfası tarayıcında açılır.</p>' +
       '<p><a href="gizlilik.html">Gizlilik politikasının tamamı</a></p></div>' +
       '<div class="bolum"><h2>Kaynaklar hakkında not</h2><p>Kuramcıların eserlerinde özgün ad ve ilk yayın yılı verilmiştir. Türkçe baskılar için yayınevi ve yıl bilgisi baskıya göre değiştiğinden kaynakçana elindeki baskının künyesini yazman önerilir. Makale özetleri makalelerin kendi özetlerine dayanarak hazırlanmış kısa tanıtımlardır.</p></div>' +
       '<div class="bolum"><h2>Görünüm</h2><div class="dugme-sira"><button class="dugme" data-tema="">Sistem</button><button class="dugme" data-tema="light">Açık</button><button class="dugme" data-tema="dark">Koyu</button></div></div>' +
-      '<p class="alt-not">Sürüm 1.6 · © 2026 Ali Eren Demir</p>';
+      '<p class="alt-not">Sürüm 2.0 · © 2026 Ali Eren Demir · <a href="#/yonetim">Yönetici</a></p>';
   }
   function hakkindaBagla() {
     var pd = document.getElementById("paylas");
@@ -593,6 +594,8 @@
       case "tez": menu = "tez"; html = tezSayfa(); bagla = tezBagla; break;
       case "listem": menu = ""; html = listemSayfa(); bagla = listemBagla; break;
       case "hakkinda": menu = ""; html = hakkindaSayfa(); bagla = hakkindaBagla; break;
+      case "kutuphane": menu = "kutuphane"; html = ""; bagla = function () { if (window.KUTUPHANE) window.KUTUPHANE.ciz(p); }; break;
+      case "yonetim": menu = ""; html = ""; bagla = function () { if (window.YONETIM) window.YONETIM.ciz(p); }; break;
       default: html = bulunamadi();
     }
     $icerik.innerHTML = html;
@@ -621,7 +624,7 @@
     }
   });
 
-  window.SC = { esc: esc, karistir: karistir, oku: oku, yaz: yaz, bildir: bildir, KR: KR, KV: KV, kuramciById: kuramciById, kavramById: kavramById };
+  window.SC = { esc: esc, karistir: karistir, oku: oku, yaz: yaz, bildir: bildir, kopyala: kopyala, KR: KR, KV: KV, kuramciById: kuramciById, kavramById: kavramById };
 
   temaUygula(oku("tema", ""));
   window.addEventListener("hashchange", yonlendir);
