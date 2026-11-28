@@ -10,7 +10,7 @@
 
   var KATALOG = null, YUKLENIYOR = null;
   var DURUMLAR = { istiyorum: "Okumak istiyorum", okuyorum: "Şu anda okuyorum", okudum: "Okudum" };
-  var DIL = { tr: "Türkçe", en: "İngilizce", fr: "Fransızca", de: "Almanca", it: "İtalyanca", es: "İspanyolca", ar: "Arapça", "": "Dil belirtilmemiş" };
+  var DIL = { tr: "Türkçe", en: "İngilizce", fr: "Fransızca", de: "Almanca", it: "İtalyanca", es: "İspanyolca", ar: "Arapça", "": "Özgün dili henüz eşleştirilmedi" };
   var GRUP_RENK = { klasik: "#6d3b2b", chicago: "#3d5a6c", etkilesim: "#5b6b3a", elestirel: "#5c3d5e", cagdas: "#2f4f4f", bilgi: "#7a5a2e", feminist: "#7b3b4b", turkiye: "#8a3324", diger: "#4a4a4a" };
 
   function S() { return window.SC; }
@@ -60,11 +60,19 @@
   function turkceVar(e) { return e.dil === "tr" || (e.baskilar && e.baskilar.length > 0); }
   function gosterilenAd(e) { return e.trAd || e.ad; }
   function grupRenk(e) { var k = KATALOG.krById[e.kuramcilar[0]]; return GRUP_RENK[(k && k.grup) || "diger"] || "#4a4a4a"; }
-  function kapakId(e, b) { return (b && b.kapak) || e.kapak || (e.baskilar || []).reduce(function (a, x) { return a || x.kapak; }, null); }
+  /* Kapak seçimi: bir baskı gösteriliyorsa yalnızca o baskının kapağı kullanılır. Eser Türkçe adıyla
+     gösteriliyorsa Türkçe baskılardan birinin kapağı, özgün adıyla gösteriliyorsa eserin kapağı kullanılır.
+     Uygun kapak yoksa yazılı sade kapak görünür. */
+  function kapakId(e, b) {
+    if (b) return b.kapak || null;
+    var tr = (e.baskilar || []).reduce(function (a, x) { return a || x.kapak; }, null);
+    if (e.trAd && e.dil !== "tr") return tr;
+    return e.kapak || tr;
+  }
 
   function kapak(e, boyut, baski) {
     var id = kapakId(e, baski);
-    var dosya = (baski && baski.kapakDosya) || e.kapakDosya;
+    var dosya = baski ? baski.kapakDosya : e.kapakDosya;
     var yedek = '<div class="kt-kapak-yazi" style="background:' + grupRenk(e) + '"><span class="kt-kapak-ad">' + esc(gosterilenAd(e)) + '</span><span class="kt-kapak-yazar">' + esc(yazarlar(e)) + "</span></div>";
     var src = dosya ? dosya : (id ? "https://covers.openlibrary.org/b/id/" + id + "-" + (boyut === "b" ? "L" : "M") + ".jpg" : "");
     return '<div class="kt-kapak kt-kapak-' + (boyut || "o") + '">' + yedek +
@@ -300,7 +308,7 @@
     var trDurum = e.dil === "tr" ? "Türkçe yayımlanmış eser" : (e.baskilar && e.baskilar.length ? "Türkçeye çevrilmiş · " + e.baskilar.length + " baskı" : "Türkçe baskısı katalogda yok");
     var ilk = e.kuramcilar[0];
     alan().innerHTML = '<a class="geri" href="#/kutuphane/kuramci/' + ilk + '">← ' + esc(yazarlar(e)) + "</a>" +
-      '<div class="kt-kitap-ust">' + kapak(e, "b", b0) + "<div><h1>" + esc(gosterilenAd(e)) + "</h1>" +
+      '<div class="kt-kitap-ust">' + kapak(e, "b") + "<div><h1>" + esc(gosterilenAd(e)) + "</h1>" +
       (e.trAd && e.ad && sade(e.trAd) !== sade(e.ad) ? '<p class="soluk kucuk">Özgün adı: ' + esc(e.ad) + "</p>" : "") +
       "<p>" + e.kuramcilar.map(function (k) { return '<a href="#/kutuphane/kuramci/' + k + '">' + esc(KATALOG.krById[k] ? KATALOG.krById[k].ad : k) + "</a>"; }).join(", ") + "</p>" +
       '<p class="soluk kucuk">' + (e.yil ? "İlk yayın " + e.yil + " · " : "") + esc(DIL[e.dil] || e.dil || "") + '</p><span class="kt-etiket' + (turkceVar(e) ? " kt-etiket-tr" : "") + '">' + esc(trDurum) + "</span></div></div>" +

@@ -105,6 +105,20 @@ def main():
             if b.get("yil") and b["yil"] < alt:
                 b["yil"] = None
 
+    # Uygulamadaki kuramcı verisinden gelen eserlerde dil alanı boş kalabilir. Özgün yayın dili
+    # kuramcının yazdığı dile göre tamamlanır (eşleşmemiş Türkçe kayıtlara dokunulmaz).
+    YAZI_DILI = {"comte": "fr", "durkheim": "fr", "foucault": "fr", "bourdieu": "fr", "baudrillard": "fr",
+                 "marx": "de", "weber": "de", "simmel": "de", "tonnies": "de", "habermas": "de", "elias": "de", "beck": "de",
+                 "mead": "en", "parsons": "en", "merton": "en", "mills": "en", "goffman": "en", "giddens": "en", "bauman": "en",
+                 "castells": "en", "butler": "en", "gramsci": "it", "ibnhaldun": "ar"}
+    for e in k["eserler"]:
+        if not e.get("dil") and e.get("eslesme") is not False:
+            kid = e["kuramcilar"][0]
+            if kr.get(kid, {}).get("grup") == "turkiye":
+                e["dil"] = "tr"
+            elif kid in YAZI_DILI:
+                e["dil"] = YAZI_DILI[kid]
+
     json.dump(k, open(YOL, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"{birlesen} Türkçe kayıt özgün eserine bağlandı, {duzelen} hatalı yıl düzeltildi. "
           f"Eşleşmemiş kayıt: {sum(1 for e in k['eserler'] if e.get('eslesme') is False)}")

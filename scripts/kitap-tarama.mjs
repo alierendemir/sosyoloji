@@ -84,7 +84,17 @@ function eserEsle(kid, baslik) {
 }
 
 /* 1. Konu taraması: son eklenen kayıtlar */
-const KONULAR = ["sociology", "sosyoloji", "social theory", "anthropology", "cultural studies", "political science", "social psychology", "philosophy"];
+const KONULAR = ["sociology", "sosyoloji", "social theory", "social anthropology", "cultural studies", "political theory", "social psychology", "social philosophy"];
+// Bir kitabın aday olması için konu etiketlerinden en az biri bu ifadelerden birini içermeli
+const ILGILI = /sociolog|sosyoloji|social theory|social change|social conditions|social structure|social classes|social movements|social psycholog|cultural studies|social anthropolog|cultural anthropolog|ethnolog|political theory|political philosophy|social philosophy|critical theory|toplum|kültür|kultur|modernity|globalization|urban|migration|gender|feminis/i;
+// Bu etiketlerden birini taşıyan kitaplar elenir (tıp, biyoloji, kutsal metinler, çocuk kitapları, kurgu)
+const ILGISIZ = /medicine|medical|anatomy|biology|paleo|physical anthropology|bible|scripture|kutsal kitap|juvenile|fiction|roman|poetry|cookery|veterinary/i;
+function ilgiliMi(konular, baslik) {
+  const k = (konular || []).join(" | ");
+  return ILGILI.test(k) && !ILGISIZ.test(k + " | " + (baslik || ""));
+}
+const SINIR = { tur: 30, eng: 25 };
+const sayac = {};
 async function konuTara() {
   for (const dil of ["tur", "eng"]) {
     for (const konu of KONULAR) {
@@ -95,6 +105,9 @@ async function konuTara() {
       const d = await getir(url);
       for (const doc of d?.docs || []) {
         const kid = (doc.author_key || []).map((a) => yazarKuramci.get(a)).find(Boolean) || "";
+        if (!kid && !ilgiliMi(doc.subject, doc.title)) continue;
+        if ((sayac[dil] || 0) >= SINIR[dil]) break;
+        sayac[dil] = (sayac[dil] || 0) + 1;
         // İngilizce taramada yalnızca sosyoloji ve yakın alanlardaki akademik kitaplar
         const konular = (doc.subject || []).slice(0, 12);
         ekle({
@@ -112,7 +125,9 @@ async function konuTara() {
 
 /* 2. Kuramcıların yeni Türkçe baskıları */
 async function kuramciTara() {
-  for (const k of katalog.kuramcilar) {
+  // Yerel deneme için KURAMCI_SINIR ile taranan kuramcı sayısı sınırlanabilir.
+  const sinir = +process.env.KURAMCI_SINIR || katalog.kuramcilar.length;
+  for (const k of katalog.kuramcilar.slice(0, sinir)) {
     for (const ak of (k.olYazar || []).slice(0, 2)) {
       const d = await getir(`${OL}/search.json?` + new URLSearchParams({ author_key: ak, language: "tur", sort: "new", limit: "10", fields: "key,title,first_publish_year" }));
       for (const doc of d?.docs || []) {
