@@ -10,10 +10,10 @@ Her hafta üç kayıt eklenir. Yeni kayıt ilgili dizinin sonuna yazılır ve an
 - **Haftanın kitabı:** Türkçe baskısının künyesi (çevirmen, yayınevi, yıl ve varsa ISBN) DergiPark'taki bir kitap değerlendirmesinden doğrulanmış bir kitap. Doğrulanan sayfa "kaynak" alanına yazılır.
 - **İllerin tarihsel sosyolojisi:** 81 il plaka sırasıyla yazılır. Yazıdaki bilgiler yalnızca künyesi doğrulanmış kaynaklara dayanır. Kaynaklar makaleler.js dosyasına "il" alanıyla eklenir. Her yazı "Bu yazının kapsamı" bölümüyle biter.
 
-Eklenen iller: 01 Adana (16 Kasım 2026), 02 Adıyaman (23 Kasım 2026). Sıradaki il: 03 Afyonkarahisar.
+Eklenen iller: 01 Adana (16 Kasım 2026), 02 Adıyaman (23 Kasım 2026), 03 Afyonkarahisar (30 Kasım 2026). Sıradaki il: 04 Ağrı.
 
-Haftanın makaleleri: Mutlu (2026) merkez-çevre ve yeni orta sınıf (16 Kasım), Güler (2025) kırsal gettolar (23 Kasım).
-Haftanın kitapları: Berger ve Luckmann, Gerçekliğin Sosyal İnşası (16 Kasım), Goffman, Günlük Yaşamda Benliğin Sunumu (23 Kasım).
+Haftanın makaleleri: Mutlu (2026) merkez-çevre ve yeni orta sınıf (16 Kasım), Güler (2025) kırsal gettolar (23 Kasım), Coşgun Solak (2025) ailenin sosyolojik dönüşümü (30 Kasım).
+Haftanın kitapları: Berger ve Luckmann, Gerçekliğin Sosyal İnşası (16 Kasım), Goffman, Günlük Yaşamda Benliğin Sunumu (23 Kasım), Hoggart, Okuryazarlığın Kullanımları (30 Kasım, kütüphaneye de eklendi).
 
 ## Kütüphane
 
@@ -27,27 +27,28 @@ Genişletme sırası:
 
 ## Sıradakiler
 
-1. Mübeccel Kıray (Türk sosyolojisi, kent ve tampon kurumlar)
-2. Hannah Arendt (siyaset kuramı, kamusal alan, kötülüğün sıradanlığı)
-3. Pitirim Sorokin (toplumsal hareketlilik, kültür dinamikleri)
-4. Niklas Luhmann (sistem kuramı)
-5. Theodor W. Adorno ve Max Horkheimer (kültür endüstrisi)
-6. Nilüfer Göle (modernlik, kamusal alanda İslam)
-7. Immanuel Wallerstein (dünya sistemi kuramı)
-8. Henri Lefebvre (mekânın üretimi, kent hakkı)
-9. Pierre Bourdieu dışındaki sermaye kuramcıları: Robert Putnam ve James Coleman (sosyal sermaye)
-10. Alfred Schütz (fenomenolojik sosyoloji)
-11. Harold Garfinkel (etnometodoloji)
-12. Herbert Blumer (sembolik etkileşimcilik)
-13. Raymond Williams ve Stuart Hall (kültürel çalışmalar)
-14. Simone de Beauvoir (feminist kuram)
-15. Patricia Hill Collins (kesişimsellik)
-16. Arlie Hochschild (duygu emeği)
-17. Richard Sennett (karakter aşınması, kent)
-18. Hartmut Rosa (hızlanma, rezonans)
-19. Sabri F. Ülgener (zihniyet, iktisat sosyolojisi)
+1. Hannah Arendt (siyaset kuramı, kamusal alan, kötülüğün sıradanlığı)
+2. Pitirim Sorokin (toplumsal hareketlilik, kültür dinamikleri)
+3. Niklas Luhmann (sistem kuramı)
+4. Theodor W. Adorno ve Max Horkheimer (kültür endüstrisi)
+5. Nilüfer Göle (modernlik, kamusal alanda İslam)
+6. Immanuel Wallerstein (dünya sistemi kuramı)
+7. Henri Lefebvre (mekânın üretimi, kent hakkı)
+8. Pierre Bourdieu dışındaki sermaye kuramcıları: Robert Putnam ve James Coleman (sosyal sermaye)
+9. Alfred Schütz (fenomenolojik sosyoloji)
+10. Harold Garfinkel (etnometodoloji)
+11. Herbert Blumer (sembolik etkileşimcilik)
+12. Raymond Williams ve Stuart Hall (kültürel çalışmalar)
+13. Simone de Beauvoir (feminist kuram)
+14. Patricia Hill Collins (kesişimsellik)
+15. Arlie Hochschild (duygu emeği)
+16. Richard Sennett (karakter aşınması, kent)
+17. Hartmut Rosa (hızlanma, rezonans)
+18. Sabri F. Ülgener (zihniyet, iktisat sosyolojisi)
 
 ## Eklenenler
+
+30 Kasım 2026: Mübeccel Kıray ve tampon mekanizma kavramı eklendi.
 
 23 Kasım 2026: Niyazi Berkes ve çağdaşlaşma (sekülerleşme) kavramı eklendi.
 

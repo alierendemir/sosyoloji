@@ -286,3 +286,42 @@ window.MAKALELER.push(
     ozet: "Türkiye'de Çağdaşlaşma kitabının arka planını Berkes'in 1930'lardan itibaren yazdığı ilk akademik metinler üzerinden inceler. Kitabın 1964'te İngilizce, 1973'te Türkçe yayımlandığını aktarır." }
 );
 
+/* 30 Kasım 2026 haftası: haftanın makalesi, 03 Afyonkarahisar ve Mübeccel Kıray kaynakları (künyeler DergiPark sayfalarından ve PDF başlıklarından doğrulanmıştır). */
+window.MAKALELER.push(
+  { kuramci: ["giddens", "beck", "bauman", "butler", "castells"], yazarlar: [["Coşgun Solak", "Melek"]], yil: 2025,
+    baslik: "Moderniteden dijital çağa ailenin sosyolojik dönüşümü: Kuşaklararası dinamikler ve toplumsal cinsiyet",
+    dergi: "Eskişehir Osmangazi Üniversitesi Sosyal Bilimler Dergisi", cilt: "26", sayi: "Özel Sayı", sayfa: "1447–1459", doi: "10.17494/ogusbd.1741528",
+    url: "https://dergipark.org.tr/tr/pub/ogusbd/article/1741528",
+    ozet: "Ailenin modernleşme ve dijitalleşme süreçlerindeki dönüşümünü Giddens, Beck, Bauman, Hochschild, Butler ve Castells'in kuramları üzerinden inceler. Bireyselleşme, toplumsal cinsiyet rolleri ve kuşaklararası iletişimi ele alır ve ailenin çok katmanlı bir yeniden yapılanma içinde olduğunu öne sürer." },
+  { kuramci: [], il: "afyonkarahisar", yazarlar: [["Emren", "Hakan"], ["Güneş", "Mehmet"]], yil: 2023,
+    baslik: "Karahisar-i Sahib sancağı, Han-Barçın, Sandıklı kazalarındaki aşiretlere ait 1721 numaralı nüfus defterinin değerlendirilmesi (H.1256/M.1840-1841)",
+    dergi: "Namık Kemal Üniversitesi Sosyal Bilimler Meslek Yüksek Okulu Dergisi", cilt: "5", sayi: "1", sayfa: "1–24", doi: "",
+    url: "https://dergipark.org.tr/tr/download/article-file/2836145",
+    ozet: "II. Mahmud döneminde yapılan nüfus sayımına ait bir defter üzerinden 1840-1841'de Karahisar-ı Sahib sancağına bağlı Han-Barçın ve Sandıklı kazalarındaki aşiretlerin Müslüman erkek nüfusunu, yaşlarını ve fiziki özelliklerini inceler." },
+  { kuramci: [], il: "afyonkarahisar", yazarlar: [["Şahbaz", "Hüseyin"]], yil: 2021,
+    baslik: "Emirdağ ilçesinde yaşayanları göçe zorlayan temel sebepler",
+    dergi: "Asia Minor Studies", cilt: "9", sayi: "2", sayfa: "852–870", doi: "10.17067/asm.815779",
+    url: "https://dergipark.org.tr/tr/pub/asm/article/815779",
+    ozet: "1965'ten itibaren Emirdağ'dan Belçika başta olmak üzere Batı Avrupa'ya ve Eskişehir gibi sanayi kentlerine yaşanan göçün nedenlerini tarihsel iskân olayları, nüfus artışı, tarımda makineleşme ve arazinin miras yoluyla parçalanması üzerinden açıklar." },
+  { kuramci: [], il: "afyonkarahisar", yazarlar: [["Yiğit", "Ali"], ["Ateş", "Deniz"]], yil: 2016,
+    baslik: "Eskişehir kentinde yaşayan Emirdağlıların mahalle bazında dağılımını belirleyen coğrafi faktörler",
+    dergi: "Bilecik Şeyh Edebali Üniversitesi Sosyal Bilimler Enstitüsü Dergisi", cilt: "", sayi: "1", sayfa: "121–135", doi: "",
+    url: "https://dergipark.org.tr/tr/download/article-file/271977",
+    ozet: "Emirdağ'dan Eskişehir'e göç edenlerin kent içindeki dağılımını inceler. Akrabalık ilişkileri, çalışılan iş kolları ve memlekete yakınlığın yerleşmede belirleyici olduğunu gösterir." },
+  { kuramci: [], il: "afyonkarahisar", yazarlar: [["Karakaya", "Hüseyin"]], yil: 2025,
+    baslik: "Afyonkarahisar yöresinde haşhaş bitkisi etrafında gelişen geleneksel ekolojik bilgi kökenli inanç ve uygulamalar",
+    dergi: "Folklor Akademi Dergisi", cilt: "8", sayi: "3", sayfa: "822–842", doi: "10.55666/folklor.1541685",
+    url: "https://dergipark.org.tr/tr/pub/folklor/article/1541685",
+    ozet: "Afyonkarahisar'da haşhaşın tarihçesini, tarım biçimlerini, gündelik kullanımlarını ve bitki etrafında oluşan inanç ve uygulamaları inceler. Ekimi düzenleyen kararların yöre üzerindeki etkilerine de değinir." },
+  { kuramci: ["kiray"], yazarlar: [["Sunay", "Cengiz"]], yil: 2004,
+    baslik: "Mübeccel Kıray’ın eserlerinde kent ve toplumsal değişme",
+    dergi: "Bilgi", cilt: "", sayi: "8", sayfa: "43–61", doi: "",
+    url: "https://dergipark.org.tr/tr/download/article-file/301120",
+    ozet: "Kıray'ın kent, kentlileşme ve toplumsal değişme üzerine çalışmalarındaki yorum ve yöntemi inceler ve onun Türk sosyoloji geleneğindeki yerini tartışır." },
+  { kuramci: ["kiray"], yazarlar: [["Kaçmazoğlu", "H. Bayram"]], yil: 2017,
+    baslik: "Mübeccel Belik Kıray’ın sosyolojik görüşleri üzerine",
+    dergi: "Sosyoloji Konferansları", cilt: "", sayi: "55", sayfa: "385–412", doi: "10.18368/iusoskon.328265",
+    url: "https://dergipark.org.tr/tr/download/article-file/328979",
+    ozet: "Kıray'ın toplumsal değişme anlayışını, patronaj ilişkileri üzerine tespitlerini ve yapısal-işlevselci yaklaşımı Türkiye koşullarında geliştirerek ortaya koyduğu tampon mekanizmalar kuramını eleştirel olarak ele alır." }
+);
+

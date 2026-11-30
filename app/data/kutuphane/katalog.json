@@ -1039,10 +1039,11 @@
    "yaklasim": "Kent sosyolojisi / Toplumsal değişme",
    "biyografi": "Türkiye'de kent ve toplumsal değişme araştırmalarının öncü isimlerindendir. Değişme sürecinde eski ve yeni yapılar arasında köprü kuran tampon kurumlar kavramıyla tanınır.",
    "kavramlar": [
-    "Tampon kurumlar",
-    "Toplumsal değişme"
+    "Tampon mekanizmalar",
+    "Toplumsal değişme",
+    "Kentleşme"
    ],
-   "uygulamaSayfasi": false,
+   "uygulamaSayfasi": true,
    "olYazar": [
     "OL4503008A",
     "OL3223976A",
@@ -1084,6 +1085,25 @@
     "OL4543347A",
     "OL6070390A"
    ]
+  },
+  {
+   "id": "hoggart",
+   "ad": "Richard Hoggart",
+   "yillar": "1918–2014",
+   "ulke": "Birleşik Krallık",
+   "grup": "bilgi",
+   "yaklasim": "Kültürel çalışmalar",
+   "biyografi": "İngiliz edebiyat ve kültür araştırmacısıdır. 1964'te Birmingham Çağdaş Kültürel Çalışmalar Merkezi'nin kuruluşunda yer almış ve kültürel çalışmaların kurucuları arasında sayılmıştır. İşçi sınıfının gündelik yaşamını ve popüler kültürle ilişkisini anlatan The Uses of Literacy en tanınan eseridir.",
+   "kavramlar": [
+    "Kültürel çalışmalar",
+    "İşçi sınıfı kültürü",
+    "Popüler kültür"
+   ],
+   "uygulamaSayfasi": false,
+   "olYazar": [
+    "OL140706A"
+   ],
+   "elle": true
   }
  ],
  "eserler": [
@@ -11881,6 +11901,53 @@
    "dogrulama": "2026-11-28",
    "eklenme": "2026-11-28",
    "etiketler": []
+  },
+  {
+   "id": "hoggart-the-uses-of-literacy",
+   "kuramcilar": [
+    "hoggart"
+   ],
+   "ad": "The Uses of Literacy",
+   "dil": "en",
+   "yil": 1957,
+   "trAd": "Okuryazarlığın Kullanımları: İşçi Sınıfı Yaşamının Veçheleri",
+   "aciklama": "İngiltere'de işçi sınıfının gündelik yaşamını, aile ve mahalle ilişkilerini ve kitle yayınlarıyla kurduğu bağı inceleyen, kültürel çalışmaların kurucu metinlerinden sayılan eser.",
+   "ol": "/works/OL1373933W",
+   "kapak": 525872,
+   "eslesme": true,
+   "baskilar": [
+    {
+     "id": "hoggart-tr-okuryazarligin-kullanimlari-heretik-2022",
+     "dil": "tr",
+     "ad": "Okuryazarlığın Kullanımları: İşçi Sınıfı Yaşamının Veçheleri",
+     "yayinevi": "Heretik Yayınları",
+     "yil": 2022,
+     "isbn": null,
+     "sayfa": 528,
+     "kapak": null,
+     "cevirmen": "Mümtaz Kirik ve Levent Ünsaldı",
+     "not": "İncelemede ISBN belirtilmemiştir.",
+     "kaynak": {
+      "ad": "Yusuf Temizcan, kitap incelemesi, İnsan ve Toplum 14(2), 2024",
+      "url": "https://dergipark.org.tr/tr/pub/insanvetoplum/article/1497450"
+     },
+     "dogrulama": "2026-11-30",
+     "yeniCeviri": "2026-11-30"
+    }
+   ],
+   "kaynak": {
+    "ad": "Open Library",
+    "url": "https://openlibrary.org/works/OL1373933W"
+   },
+   "dogrulama": "2026-11-30",
+   "eklenme": "2026-11-30",
+   "etiketler": [
+    "kültürel çalışmalar",
+    "işçi sınıfı",
+    "popüler kültür"
+   ],
+   "yeniHafta": "2026-11-30",
+   "elle": true
   }
  ]
 }
