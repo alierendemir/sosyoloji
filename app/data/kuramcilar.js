@@ -455,5 +455,20 @@ window.KURAMCILAR = [
       { orijinal: "The Development of Secularism in Turkey", yil: "1964 (Türkçesi 1973)", tr: "Türkiye'de Çağdaşlaşma" }
     ],
     tezde: "Türk modernleşmesi, laiklik, din ve toplum ilişkisi ve Cumhuriyet'in kuruluş dönemi üzerine çalışmalarda Berkes temel başvuru kaynaklarından biridir. Onun ilerlemeci ve aydınlanmacı yaklaşımını Şerif Mardin'in merkez-çevre ve kültür vurgusuyla karşılaştırmak, kuramsal bölüme dengeli bir tartışma kazandırır."
+  },
+  {
+    id: "kiray", ad: "Mübeccel Kıray", yillar: "1923–2007", ulke: "Türkiye", ekol: "Kent sosyolojisi / Toplumsal değişme",
+    ozet: "Türkiye'de kent ve toplumsal değişme araştırmalarının öncü isimlerindendir. Değişme sürecindeki toplumlarda eski ile yeni arasında köprü kuran ara biçimleri tampon mekanizmalar kavramıyla açıklamış, Ereğli üzerine yaptığı monografiyle saha araştırmasına dayalı sosyolojinin önemli örneklerinden birini vermiştir.",
+    fikirler: [
+      "Toplumlar hızlı değişme dönemlerinde eski ve yeni yapıları birbirine bağlayan ara biçimler, yani tampon mekanizmalar üretir.",
+      "Kıray'a göre toplumsal yapıdaki başlıca tampon kurum ailedir ve değişime en çok uyum gösteren kurum da odur.",
+      "Patronaj ilişkileri, gecekondulaşma, kentleşme ve metropolleşme Kıray'ın toplumsal değişmeyi izlediği başlıca alanlardır.",
+      "Kıray yapısal-işlevselci yaklaşımı Türkiye'nin koşullarına göre yeniden yorumlamış ve tampon mekanizma kuramını kendi özgün katkısı olarak tanımlamıştır."
+    ],
+    kavramlar: ["tampon-mekanizma"],
+    eserler: [
+      { orijinal: "Ereğli: Ağır Sanayiden Önce Bir Sahil Kasabası", yil: "1964", tr: "Ereğli: Ağır Sanayiden Önce Bir Sahil Kasabası" }
+    ],
+    tezde: "Göç, kentleşme, gecekondu, aile ve kırsal dönüşüm çalışmalarında Kıray'ın tampon mekanizma kavramı, değişme sürecindeki ara biçimleri adlandırmak için güçlü bir araçtır. Hemşehri dernekleri, aile dayanışması ya da aracı ilişkiler gibi kurumları bu kavramla okumak çalışmana özgün bir çerçeve kazandırabilir."
   }
 ];

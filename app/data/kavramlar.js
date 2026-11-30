@@ -259,5 +259,10 @@ window.KAVRAMLAR = [
     tanim: "Niyazi Berkes'in Osmanlı-Türk modernleşmesini açıklamak için kullandığı kavramdır. Berkes'e göre din ile devletin iç içe geçtiği bir toplumda çağdaşlaşma, toplumsal ve siyasal alanın dinin belirleyiciliğinden ayrışması yani sekülerleşme sürecidir. Bu süreç 18. yüzyıldaki ıslahat girişimlerinden laik ulus-devletin kuruluşuna uzanan uzun bir dönüşüm olarak ele alınır.",
     ornek: "Hukukun, eğitimin ve takvimin dinî kurallardan bağımsız olarak düzenlenmesi Berkes'in çağdaşlaşma olarak tarif ettiği dönüşümün tipik örnekleridir.",
     kullanim: "Laiklik, din ve devlet ilişkisi ve Cumhuriyet'in kuruluş dönemi çalışmalarında kullanılabilir. Kavramı Mardin'in merkez-çevre yaklaşımıyla ve Gökalp'in hars-medeniyet ayrımıyla karşılaştırmak tartışmayı zenginleştirir.",
-    iliskili: ["merkez-cevre", "hars-medeniyet", "rasyonellesme"] }
+    iliskili: ["merkez-cevre", "hars-medeniyet", "rasyonellesme"] },
+  { id: "tampon-mekanizma", ad: "Tampon Mekanizma (Tampon Kurum)", ing: "Buffer Mechanism", kuramci: ["kiray"], alan: "Toplumsal değişme",
+    tanim: "Mübeccel Kıray'ın hızla değişen toplumlarda eski ve yeni yapılar arasında köprü kuran ara biçimleri açıklamak için kullandığı kavramdır. Tampon mekanizmalar değişmenin yarattığı gerilimleri yumuşatır ve toplumun yeni koşullara uyumunu kolaylaştırır. Kıray toplumsal yapıdaki başlıca tampon kurumun aile olduğunu belirtir.",
+    ornek: "Kente göç eden bir ailenin ilk yıllarda hemşehri ağları ve akraba dayanışması sayesinde iş ve konut bulması, kırsal ilişkilerle kentsel yaşam arasında köprü kuran bir tampon mekanizmadır.",
+    kullanim: "Göç, gecekondu, aile, kırsal dönüşüm ve kentleşme çalışmalarında kullanılabilir. Kavramı Tönnies'in cemaat-cemiyet ayrımı ve İbn Haldun'un asabiyet kavramıyla birlikte tartışmak çözümlemeyi zenginleştirir.",
+    iliskili: ["cemaat-cemiyet", "asabiyet", "sosyal-sermaye"] }
 ];
