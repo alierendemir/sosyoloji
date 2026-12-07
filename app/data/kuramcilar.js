@@ -470,5 +470,22 @@ window.KURAMCILAR = [
       { orijinal: "Ereğli: Ağır Sanayiden Önce Bir Sahil Kasabası", yil: "1964", tr: "Ereğli: Ağır Sanayiden Önce Bir Sahil Kasabası" }
     ],
     tezde: "Göç, kentleşme, gecekondu, aile ve kırsal dönüşüm çalışmalarında Kıray'ın tampon mekanizma kavramı, değişme sürecindeki ara biçimleri adlandırmak için güçlü bir araçtır. Hemşehri dernekleri, aile dayanışması ya da aracı ilişkiler gibi kurumları bu kavramla okumak çalışmana özgün bir çerçeve kazandırabilir."
+  },
+  {
+    id: "arendt", ad: "Hannah Arendt", yillar: "1906–1975", ulke: "Almanya / ABD", ekol: "Siyaset kuramı",
+    ozet: "Yahudi kökenli bir Alman yurttaşı olarak Nazilerin antisemitist siyasetine ve soykırıma tanıklık etmiş, düşüncesini büyük ölçüde bu deneyimi anlamaya ayırmıştır. Totalitarizmin Kaynakları'nda totaliter yönetimin özgünlüğünü tartışmış, Eichmann davasını izledikten sonra kötülüğün sıradanlığı kavramını ortaya atmıştır.",
+    fikirler: [
+      "Arendt totalitarizmi insanı bütünüyle tahakküm altına almayı amaçlayan yeni bir yönetim biçimi olarak tanımlar ve onu tiranlık, diktatörlük ve otoriter yönetimlerden ayırır.",
+      "Arendt'e göre Nazilerin işlediği suçlar bütün insanlığa karşı işlenmiş suçlardır.",
+      "Arendt önce radikal kötülük kavramını kullanmış, Eichmann davasından sonra kötülüğün kaynağını düşünce yoksunluğunda aramıştır.",
+      "Sıradan bir memurun düşünmeden itaat etmesi büyük kötülüklerin gerçekleşmesine zemin hazırlayabilir."
+    ],
+    kavramlar: ["kotulugun-siradanligi"],
+    eserler: [
+      { orijinal: "The Origins of Totalitarianism", yil: "1951", tr: "Totalitarizmin Kaynakları (3 cilt)" },
+      { orijinal: "The Human Condition", yil: "1958", tr: "İnsanlık Durumu" },
+      { orijinal: "Eichmann in Jerusalem", yil: "1963", tr: "Kötülüğün Sıradanlığı: Adolf Eichmann Kudüs'te" }
+    ],
+    tezde: "Bürokrasi, itaat, şiddet, nefret söylemi ve sosyal medyada kötülüğün olağanlaşması üzerine çalışanlar için Arendt'in kavramları güçlü bir çerçeve sunar. Kötülüğün sıradanlığını Bauman'ın modernite ve Holokost tartışmasıyla birlikte okumak çözümlemeye derinlik katabilir."
   }
 ];

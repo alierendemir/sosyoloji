@@ -1104,6 +1104,43 @@
     "OL140706A"
    ],
    "elle": true
+  },
+  {
+   "id": "arendt",
+   "ad": "Hannah Arendt",
+   "yillar": "1906–1975",
+   "ulke": "Almanya / ABD",
+   "grup": "diger",
+   "yaklasim": "Siyaset kuramı",
+   "biyografi": "Nazilerin antisemitist siyasetine ve soykırıma tanıklık eden Yahudi kökenli düşünür, totalitarizmin özgünlüğünü tartışmış ve Eichmann davasını izledikten sonra kötülüğün sıradanlığı kavramını ortaya atmıştır.",
+   "kavramlar": [
+    "Kötülüğün sıradanlığı",
+    "Totalitarizm",
+    "Radikal kötülük"
+   ],
+   "uygulamaSayfasi": true,
+   "olYazar": [
+    "OL142235A"
+   ],
+   "elle": true
+  },
+  {
+   "id": "sennett",
+   "ad": "Richard Sennett",
+   "yillar": "1943–",
+   "ulke": "ABD",
+   "grup": "cagdas",
+   "yaklasim": "Kent ve çalışma sosyolojisi",
+   "biyografi": "Kapitalizmin gündelik yaşama ve karaktere etkisini mikro düzeyde inceleyen sosyolog. Karakter Aşınması'nda esnek kapitalizmin iş ahlakını ve kişiliği nasıl dönüştürdüğünü gözlemlerine dayanan hikâyelerle anlatır.",
+   "kavramlar": [
+    "Karakter aşınması",
+    "Esnek kapitalizm"
+   ],
+   "uygulamaSayfasi": false,
+   "olYazar": [
+    "OL224003A"
+   ],
+   "elle": true
   }
  ],
  "eserler": [
@@ -11947,6 +11984,218 @@
     "popüler kültür"
    ],
    "yeniHafta": "2026-11-30",
+   "elle": true
+  },
+  {
+   "id": "arendt-the-origins-of-totalitarianism",
+   "kuramcilar": [
+    "arendt"
+   ],
+   "ad": "The Origins of Totalitarianism",
+   "dil": "en",
+   "yil": 1951,
+   "trAd": "Totalitarizmin Kaynakları",
+   "aciklama": "Antisemitizm, emperyalizm ve totalitarizm başlıklı üç bölümde totaliter yönetimin kökenlerini ve onu öteki yönetim biçimlerinden ayıran özellikleri inceler.",
+   "ol": "/works/OL10460640W",
+   "kapak": 10793645,
+   "eslesme": true,
+   "baskilar": [
+    {
+     "id": "arendt-tr-totalitarizmin-kaynaklari-1-iletisim-2014",
+     "dil": "tr",
+     "ad": "Totalitarizmin Kaynakları 1: Antisemitizm",
+     "yayinevi": "İletişim Yayıncılık",
+     "yil": 2014,
+     "isbn": null,
+     "sayfa": null,
+     "kapak": null,
+     "cevirmen": "Bahadır Sina Şener",
+     "not": "5. basım.",
+     "kaynak": {
+      "ad": "Tuğba Yazıcı (2018), Kaygı 30, 191–207, kaynakça. Künye makalenin kaynakçasından alınmıştır.",
+      "url": "https://dergipark.org.tr/tr/pub/kaygi/article/411679"
+     },
+     "dogrulama": "2026-12-07"
+    },
+    {
+     "id": "arendt-tr-totalitarizmin-kaynaklari-2-iletisim-2012",
+     "dil": "tr",
+     "ad": "Totalitarizmin Kaynakları 2: Emperyalizm",
+     "yayinevi": "İletişim Yayıncılık",
+     "yil": 2012,
+     "isbn": null,
+     "sayfa": null,
+     "kapak": null,
+     "cevirmen": "Bahadır Sina Şener",
+     "not": "3. basım.",
+     "kaynak": {
+      "ad": "Tuğba Yazıcı (2018), Kaygı 30, 191–207, kaynakça. Künye makalenin kaynakçasından alınmıştır.",
+      "url": "https://dergipark.org.tr/tr/pub/kaygi/article/411679"
+     },
+     "dogrulama": "2026-12-07"
+    },
+    {
+     "id": "arendt-tr-totalitarizmin-kaynaklari-3-iletisim-2014",
+     "dil": "tr",
+     "ad": "Totalitarizmin Kaynakları 3: Totalitarizm",
+     "yayinevi": "İletişim Yayıncılık",
+     "yil": 2014,
+     "isbn": null,
+     "sayfa": null,
+     "kapak": null,
+     "cevirmen": "İsmail Serin",
+     "not": "1. basım.",
+     "kaynak": {
+      "ad": "Tuğba Yazıcı (2018), Kaygı 30, 191–207, kaynakça. Künye makalenin kaynakçasından alınmıştır.",
+      "url": "https://dergipark.org.tr/tr/pub/kaygi/article/411679"
+     },
+     "dogrulama": "2026-12-07"
+    }
+   ],
+   "kaynak": {
+    "ad": "Open Library",
+    "url": "https://openlibrary.org/works/OL10460640W"
+   },
+   "dogrulama": "2026-12-07",
+   "eklenme": "2026-12-07",
+   "etiketler": [
+    "totalitarizm",
+    "siyaset kuramı"
+   ],
+   "elle": true
+  },
+  {
+   "id": "arendt-the-human-condition",
+   "kuramcilar": [
+    "arendt"
+   ],
+   "ad": "The Human Condition",
+   "dil": "en",
+   "yil": 1958,
+   "trAd": "İnsanlık Durumu",
+   "aciklama": "",
+   "ol": "/works/OL10460638W",
+   "kapak": 5746840,
+   "eslesme": true,
+   "baskilar": [
+    {
+     "id": "arendt-tr-insanlik-durumu-iletisim-2013",
+     "dil": "tr",
+     "ad": "İnsanlık Durumu",
+     "yayinevi": "İletişim Yayıncılık",
+     "yil": 2013,
+     "isbn": null,
+     "sayfa": null,
+     "kapak": null,
+     "cevirmen": "Bahadır Sina Şener",
+     "not": "7. basım.",
+     "kaynak": {
+      "ad": "Tuğba Yazıcı (2018), Kaygı 30, 191–207, kaynakça. Künye makalenin kaynakçasından alınmıştır.",
+      "url": "https://dergipark.org.tr/tr/pub/kaygi/article/411679"
+     },
+     "dogrulama": "2026-12-07"
+    }
+   ],
+   "kaynak": {
+    "ad": "Open Library",
+    "url": "https://openlibrary.org/works/OL10460638W"
+   },
+   "dogrulama": "2026-12-07",
+   "eklenme": "2026-12-07",
+   "etiketler": [
+    "siyaset kuramı",
+    "kamusal alan"
+   ],
+   "elle": true
+  },
+  {
+   "id": "arendt-eichmann-in-jerusalem",
+   "kuramcilar": [
+    "arendt"
+   ],
+   "ad": "Eichmann in Jerusalem",
+   "dil": "en",
+   "yil": 1963,
+   "trAd": "Kötülüğün Sıradanlığı: Adolf Eichmann Kudüs'te",
+   "aciklama": "Arendt'in Eichmann davasını izleyerek yazdığı ve kötülüğün sıradanlığı kavramını ortaya attığı eser.",
+   "ol": "/works/OL1386647W",
+   "kapak": 97789,
+   "eslesme": true,
+   "baskilar": [
+    {
+     "id": "arendt-tr-kotulugun-siradanligi-metis-2012",
+     "dil": "tr",
+     "ad": "Kötülüğün Sıradanlığı: Adolf Eichmann Kudüs'te",
+     "yayinevi": "Metis Yayıncılık",
+     "yil": 2012,
+     "isbn": null,
+     "sayfa": null,
+     "kapak": null,
+     "cevirmen": "Özge Çelik",
+     "not": "2. basım.",
+     "kaynak": {
+      "ad": "Tuğba Yazıcı (2018), Kaygı 30, 191–207, kaynakça. Künye makalenin kaynakçasından alınmıştır.",
+      "url": "https://dergipark.org.tr/tr/pub/kaygi/article/411679"
+     },
+     "dogrulama": "2026-12-07"
+    }
+   ],
+   "kaynak": {
+    "ad": "Open Library",
+    "url": "https://openlibrary.org/works/OL1386647W"
+   },
+   "dogrulama": "2026-12-07",
+   "eklenme": "2026-12-07",
+   "etiketler": [
+    "kötülük",
+    "siyaset kuramı"
+   ],
+   "elle": true
+  },
+  {
+   "id": "sennett-the-corrosion-of-character",
+   "kuramcilar": [
+    "sennett"
+   ],
+   "ad": "The Corrosion of Character: The Personal Consequences of Work in the New Capitalism",
+   "dil": "en",
+   "yil": 1998,
+   "trAd": "Karakter Aşınması: Yeni Kapitalizmde İşin Kişilik Üzerindeki Etkileri",
+   "aciklama": "Esnek kapitalizmin iş ahlakını, aile ilişkilerini ve karakteri nasıl dönüştürdüğünü gözleme dayalı hikâyelerle anlatan eser.",
+   "ol": "/works/OL1870891W",
+   "kapak": 247343,
+   "eslesme": true,
+   "baskilar": [
+    {
+     "id": "sennett-tr-karakter-asinmasi-ayrinti-2017",
+     "dil": "tr",
+     "ad": "Karakter Aşınması: Yeni Kapitalizmde İşin Kişilik Üzerindeki Etkileri",
+     "yayinevi": "Ayrıntı Yayınları",
+     "yil": 2017,
+     "isbn": null,
+     "sayfa": 188,
+     "kapak": null,
+     "cevirmen": "Barış Yıldırım",
+     "not": "12. basım. İncelemeye göre kitap Türkçeye ilk kez 2002'de çevrilmiştir.",
+     "kaynak": {
+      "ad": "Mehmet Can Çarpar, kitap incelemesi, Abant Kültürel Araştırmalar Dergisi 5(9), 2020",
+      "url": "https://dergipark.org.tr/tr/pub/akader/article/638477"
+     },
+     "dogrulama": "2026-12-07",
+     "yeniCeviri": "2026-12-07"
+    }
+   ],
+   "kaynak": {
+    "ad": "Open Library",
+    "url": "https://openlibrary.org/works/OL1870891W"
+   },
+   "dogrulama": "2026-12-07",
+   "eklenme": "2026-12-07",
+   "etiketler": [
+    "çalışma sosyolojisi",
+    "esnek kapitalizm"
+   ],
+   "yeniHafta": "2026-12-07",
    "elle": true
   }
  ]
