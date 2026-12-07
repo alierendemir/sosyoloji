@@ -44,6 +44,17 @@ window.HAFTALIK = {
         "Dijital araçlar senin ailende kuşaklar arasındaki iletişimi yakınlaştırıyor mu uzaklaştırıyor mu?",
         "Ev içi iş bölümündeki değişim Butler'ın performatiflik kavramıyla nasıl okunabilir?"
       ]
+    },
+    {
+      hafta: "2026-12-07",
+      url: "https://dergipark.org.tr/tr/pub/sosars/article/1813073",
+      neden: "Üniversiteyi bitirdikten sonra alanında iş bulamayan gençlerin deneyimini somut bir sahadan anlatan güncel bir çalışma. Yazarlar Mersin'deki indirim marketlerinde çalışan 28 genç ile görüşmüş ve esnek çalışmanın gelir, kariyer ve gelecek planları üzerindeki etkisini prekarya kavramıyla tartışmış. Bu haftanın kitabı olan Sennett'in Karakter Aşınması ile birlikte okunduğunda esnek kapitalizmin gündelik yaşamdaki izleri daha net görülebilir.",
+      kavramlar: ["yabancilasma", "sinif-bilinci", "habitus"],
+      sorular: [
+        "Yükseköğrenim görmüş gençlerin düşük vasıflı işlerde çalışması toplumsal hareketlilik açısından ne anlama geliyor?",
+        "Prekarya kavramı Marx'ın işçi sınıfı tanımından hangi noktalarda ayrılıyor?",
+        "Çevrende eğitimiyle ilgisi olmayan bir işte çalışan gençler bu durumu nasıl anlamlandırıyor?"
+      ]
     }
   ],
 
@@ -92,6 +103,21 @@ window.HAFTALIK = {
       neden: "Kültürel çalışmaların kurucu metinlerinden biri sayılan bu kitap, İngiltere'de işçi sınıfının gündelik yaşamını, aile ilişkilerini, mahalle kültürünü ve popüler yayınlarla kurduğu bağı içeriden bir gözle anlatıyor. Hoggart 1964'te Birmingham Çağdaş Kültürel Çalışmalar Merkezi'nin kuruluşunda yer almıştı. Popüler kültür, sınıf ve medya üzerine çalışanlar için düşündürücü bir okuma.",
       kimlere: "Kültürel çalışmalar ve medya öğrencileri, sınıf ve gündelik yaşam üzerine çalışanlar, popüler kültüre ilgi duyanlar",
       kaynak: { ad: "Yusuf Temizcan (2024), İnsan ve Toplum, 14(2), 214–219 (kitap incelemesi). Künye incelemenin ilk sayfasından alındı.", url: "https://dergipark.org.tr/tr/pub/insanvetoplum/article/1497450" }
+    },
+    {
+      hafta: "2026-12-07",
+      kuramci: "",
+      yazarlar: [["Sennett", "Richard"]],
+      ad: "Karakter Aşınması: Yeni Kapitalizmde İşin Kişilik Üzerindeki Etkileri",
+      ozgun: "The Corrosion of Character: The Personal Consequences of Work in the New Capitalism (1998)",
+      ozgunYil: "1998",
+      cevirmen: "Barış Yıldırım",
+      yayinevi: "Ayrıntı Yayınları",
+      yil: "2017 (12. basım)",
+      isbn: "",
+      neden: "Sennett esnek kapitalizmin insanların karakterini, iş ahlakını ve aile ilişkilerini nasıl etkilediğini Enrico ve oğlu Rico gibi gözlemlerine dayanan karakterler üzerinden anlatıyor. Kuşaklar arasındaki farkı gösteren bu hikâyeler kitabı sosyoloji dışından okurlar için de akıcı kılıyor. Çalışma sosyolojisi, güvencesizlik ve gündelik yaşam üzerine yazanlar için temel bir kaynak.",
+      kimlere: "Çalışma sosyolojisi öğrencileri, esnek çalışma ve güvencesizlik üzerine araştırma yapanlar, kapitalizmin gündelik yaşama etkisini merak edenler",
+      kaynak: { ad: "Mehmet Can Çarpar (2020), Abant Kültürel Araştırmalar Dergisi, 5(9), 113–119 (kitap incelemesi). Künye incelemenin ilk sayfasından alındı: 12. basım, 188 sayfa. Kitabın Türkçeye ilk çevrildiği yıl incelemede 2002 olarak geçiyor, kaynakçana elindeki baskıyı yaz.", url: "https://dergipark.org.tr/tr/pub/akader/article/638477" }
     }
   ],
 
@@ -153,6 +179,27 @@ window.HAFTALIK = {
           metin: "Bu yazı Afyonkarahisar'ın tarihsel sosyolojisini Osmanlı nüfus kayıtları, Emirdağ'ın göç tarihi ve haşhaş ekonomisi üzerinden ele alıyor. Kurtuluş Savaşı ve Büyük Taarruz'un kent belleğindeki yeri, mermer ve termal turizm ekonomisi, Sandıklı ve Bolvadin gibi ilçelerin toplumsal yapısı ve Belçika'daki Türk topluluğunun sonraki kuşakları ayrıca incelenmeyi hak eden konulardır. Bu başlıklar için DergiPark'ta ve YÖK Ulusal Tez Merkezi'nde \"Afyonkarahisar\", \"Karahisar-ı Sahib\", \"Emirdağ\" ve \"haşhaş\" anahtar kelimeleriyle tarama yapabilirsin." }
       ],
       kavramlar: ["sosyal-sermaye", "tampon-mekanizma", "merkez-cevre", "cemaat-cemiyet", "asabiyet"]
+    },
+    {
+      id: "agri", ad: "Ağrı", plaka: "04", hafta: "2026-12-07",
+      ozet: "Osmanlı döneminde Bayezid sancağı olarak anılan Ağrı, Osmanlı ile İran arasında bir serhat bölgesiydi. Sınırı aşarak hareket eden konar-göçer aşiretler, savaşlar ve vergiler bölgenin nüfus yapısını yüzyıllar boyunca biçimlendirdi. Cumhuriyet döneminde il merkezi Karaköse'ye taşındı ve yüksek doğurganlığa karşın süren dış göç Ağrı'nın toplumsal yapısının belirleyici unsurlarından biri oldu.",
+      bolumler: [
+        { baslik: "Serhatta bir sancak",
+          metin: "Kaya (2017) Bayezid sancağını Osmanlı-İran sınırında önemli bir serhat şehri olarak tanımlar. 16. yüzyılda başlayan Osmanlı-Safevi mücadelesi sonraki yüzyıllarda da sürdü ve bölge bu mücadelelerden olumsuz etkilendi. Yazara göre konar-göçer Kürt aşiretlerinin iki devlet arasında sürekli hareket hâlinde olması hem sancak halkını hem de iki devletin ilişkilerini etkiliyor, zaman zaman diplomatik krizlere yol açıyordu. Kaya'nın aktardığı belgelerde Zilan, Celali ve Haydaran gibi aşiretlerin hem Osmanlı hem de İran tarafından kendi saflarında tutulmak istendiği görülür, çünkü bu aşiretler askerî ve ekonomik bir güce sahipti." },
+        { baslik: "Savaş, vergi ve nüfus kaybı",
+          metin: "Kaya (2017) savaş ve olağanüstü dönemlerde toplanan ağır vergilerin pek çok aşireti göçe zorladığını, geride kalan küçük toplulukların ise büyük aşiretlerin baskısına maruz kaldığını belgelerle gösterir. 1828-1829 Osmanlı-Rus Savaşı sırasında sancak büyük bir nüfus kaybı yaşadı ve Müslüman nüfusun önemli bir kısmı başka yerlere göç etmek zorunda kaldı. Tunç ve Özçelik (2017) 1896 sayımına göre sancakta 68.110'u Müslüman ve 9.016'sı gayrimüslim olmak üzere 77.126 kişinin yaşadığını aktarır." },
+        { baslik: "Bayazıt'tan Karaköse'ye",
+          metin: "Tunç ve Aydın (2017) Doğubayazıt'ın Osmanlı döneminde Bayazıt sancağının merkezi olduğunu belirtir. 1700-1784 yılları arasında sancağı yöneten Çıldıroğulları döneminde yapılan imar hareketleri kenti canlandırmış, bugün şehrin simgesi olan İshak Paşa Sarayı da bu dönemde inşa edilmiştir. 1927'de Bakanlar Kurulu kararıyla vilayet merkezi Karaköse'ye taşındı ve Doğubayazıt bir kaza oldu. Tunç ve Özçelik (2017) Karakilise adının Kazım Karabekir Paşa döneminde Karaköse olarak değiştirildiğini, vilayetin adının da 1935'te Ağrı Dağı'ndan dolayı Ağrı olduğunu aktarır." },
+        { baslik: "Sınır, aşiretler ve Ağrı isyanı",
+          metin: "Karabalık (2025) Cumhuriyetin ilk yıllarında başlayan Ağrı isyanının Türkiye-İran sınır bölgesinde yaşayan Celali, Milanlı, Haydaranlı, Şikak ve Harki aşiretlerinin desteğiyle geniş bir alana yayıldığını anlatır. Takip edilen aşiretler sınırı geçerek İran'a sığındı ve bu durum iki ülke arasında gerginliğe yol açtı. Yazara göre gerginlik isyanın bastırılmasıyla yumuşadı ve 1932'de imzalanan antlaşmayla çözüme kavuştu. Bu süreç, Kaya'nın 19. yüzyıl için anlattığı sınır ötesi aşiret hareketliliğinin Cumhuriyet döneminde de siyasal sonuçlar doğurmaya devam ettiğini gösteriyor." },
+        { baslik: "Yüksek doğurganlık ve dış göç",
+          metin: "Tunç ve Özçelik (2017) il nüfusunun 1927'de 104.586 iken 1980'de 368.009'a yükseldiğini, bu artışın Türkiye ortalamasının altında kaldığını belirtir. Yazarlar bunun temel nedenini işsizliğe bağlı yoğun iç göç olarak görür. Doğurganlık Türkiye ortalamasının üzerinde seyretse de çalışma çağındaki nüfusun büyük bölümünün göç etmesi nüfus artışını yavaşlattı. Şahin (2021) TÜİK verilerine dayanarak ilin 2018 dışında 2011'den beri sürekli göç nedeniyle nüfus kaybettiğini aktarır. Ağrı merkezdeki konut kapıcılarıyla yaptığı araştırma kırdan gelenlerin işe akraba ve hemşehri ağları aracılığıyla girdiğini, çoğunun kayıtsız ve sözlü bir sözleşmeyle çalıştığını gösteriyor. Şahin köy ile kent arasındaki ilişkiyi \"pergel ayaklı\" bir dönüşümle açıklar: baba ocağı sabit ayak gibi yerinde kalırken göç eden aile üyeleri önce yakın, sonra uzak yerleri yoklar ve iki taraf birbirini desteklemeyi sürdürür." },
+        { baslik: "Sosyolojik bir okuma",
+          metin: "Ağrı'nın tarihi birkaç kavramla birlikte düşünülebilir. Osmanlı ve İran'ın sınır aşiretlerini kendi tarafında tutma çabası, Şerif Mardin'in merkez-çevre gerilimini bir serhat bölgesinde gözlemlemek için uygun bir örnek sunar. Aşiretlerin sınırın iki yakasında kurduğu dayanışma İbn Haldun'un asabiyet kavramıyla tartışılabilir. Kapıcılık gibi işlere akraba ve hemşehri ağlarıyla girilmesi Bourdieu'nun sosyal sermaye kavramını, Şahin'in pergel benzetmesi ise Mübeccel Kıray'ın tampon mekanizma kavramını hatırlatıyor. Bu haftanın makalesi ve kitabıyla birlikte düşünüldüğünde, kayıtsız ve güvencesiz çalışmanın büyük kentlerin dışında da gündelik yaşamın bir parçası olduğu görülebilir." },
+        { baslik: "Bu yazının kapsamı",
+          metin: "Bu yazı Ağrı'nın tarihsel sosyolojisini Bayezid sancağındaki aşiret hareketliliği, il merkezinin değişimi, Ağrı isyanı ve Cumhuriyet dönemindeki nüfus ve göç ekseninde ele alıyor. Bölgenin Ermeni nüfusunun 19. ve 20. yüzyıllardaki tarihi, 1877-1878 savaşının etkileri, Patnos, Diyadin ve Eleşkirt gibi ilçelerin toplumsal yapısı ve hayvancılık ekonomisi ayrıca incelenmeyi hak eden konulardır. Bu başlıklar için DergiPark'ta ve YÖK Ulusal Tez Merkezi'nde \"Ağrı\", \"Bayezid sancağı\", \"Doğubayazıt\" ve \"Karaköse\" anahtar kelimeleriyle tarama yapabilirsin." }
+      ],
+      kavramlar: ["merkez-cevre", "asabiyet", "sosyal-sermaye", "tampon-mekanizma"]
     }
   ]
 };

@@ -264,5 +264,10 @@ window.KAVRAMLAR = [
     tanim: "Mübeccel Kıray'ın hızla değişen toplumlarda eski ve yeni yapılar arasında köprü kuran ara biçimleri açıklamak için kullandığı kavramdır. Tampon mekanizmalar değişmenin yarattığı gerilimleri yumuşatır ve toplumun yeni koşullara uyumunu kolaylaştırır. Kıray toplumsal yapıdaki başlıca tampon kurumun aile olduğunu belirtir.",
     ornek: "Kente göç eden bir ailenin ilk yıllarda hemşehri ağları ve akraba dayanışması sayesinde iş ve konut bulması, kırsal ilişkilerle kentsel yaşam arasında köprü kuran bir tampon mekanizmadır.",
     kullanim: "Göç, gecekondu, aile, kırsal dönüşüm ve kentleşme çalışmalarında kullanılabilir. Kavramı Tönnies'in cemaat-cemiyet ayrımı ve İbn Haldun'un asabiyet kavramıyla birlikte tartışmak çözümlemeyi zenginleştirir.",
-    iliskili: ["cemaat-cemiyet", "asabiyet", "sosyal-sermaye"] }
+    iliskili: ["cemaat-cemiyet", "asabiyet", "sosyal-sermaye"] },
+  { id: "kotulugun-siradanligi", ad: "Kötülüğün Sıradanlığı", ing: "Banality of Evil", kuramci: ["arendt"], alan: "Siyaset ve ahlak",
+    tanim: "Hannah Arendt'in Nazi subayı Adolf Eichmann'ın Kudüs'teki yargılanmasını izledikten sonra geliştirdiği kavramdır. Arendt büyük kötülüklerin düşünmeden itaat eden sıradan insanlar eliyle de gerçekleşebileceğini öne sürer. Kötülüğün kaynağı bu yaklaşımda düşünce yoksunluğu, yani fikirsizliktir.",
+    ornek: "Bir bürokratın verilen talimatın sonuçlarını sorgulamadan kendi görevini yerine getirdiğini söylemesi, Arendt'in tarif ettiği sıradanlığın tipik bir görünümüdür.",
+    kullanim: "Bürokrasi, itaat, şiddet ve nefret söylemi çalışmalarında kullanılabilir. Kavramı Weber'in rasyonelleşme tartışması ve Bauman'ın modernite eleştirisiyle birlikte ele almak çözümlemeyi zenginleştirir.",
+    iliskili: ["rasyonellesme", "kamusal-alan", "otorite-tipleri"] }
 ];

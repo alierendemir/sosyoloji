@@ -10,10 +10,10 @@ Her hafta üç kayıt eklenir. Yeni kayıt ilgili dizinin sonuna yazılır ve an
 - **Haftanın kitabı:** Türkçe baskısının künyesi (çevirmen, yayınevi, yıl ve varsa ISBN) DergiPark'taki bir kitap değerlendirmesinden doğrulanmış bir kitap. Doğrulanan sayfa "kaynak" alanına yazılır.
 - **İllerin tarihsel sosyolojisi:** 81 il plaka sırasıyla yazılır. Yazıdaki bilgiler yalnızca künyesi doğrulanmış kaynaklara dayanır. Kaynaklar makaleler.js dosyasına "il" alanıyla eklenir. Her yazı "Bu yazının kapsamı" bölümüyle biter.
 
-Eklenen iller: 01 Adana (16 Kasım 2026), 02 Adıyaman (23 Kasım 2026), 03 Afyonkarahisar (30 Kasım 2026). Sıradaki il: 04 Ağrı.
+Eklenen iller: 01 Adana (16 Kasım 2026), 02 Adıyaman (23 Kasım 2026), 03 Afyonkarahisar (30 Kasım 2026), 04 Ağrı (7 Aralık 2026). Sıradaki il: 05 Amasya.
 
-Haftanın makaleleri: Mutlu (2026) merkez-çevre ve yeni orta sınıf (16 Kasım), Güler (2025) kırsal gettolar (23 Kasım), Coşgun Solak (2025) ailenin sosyolojik dönüşümü (30 Kasım).
-Haftanın kitapları: Berger ve Luckmann, Gerçekliğin Sosyal İnşası (16 Kasım), Goffman, Günlük Yaşamda Benliğin Sunumu (23 Kasım), Hoggart, Okuryazarlığın Kullanımları (30 Kasım, kütüphaneye de eklendi).
+Haftanın makaleleri: Mutlu (2026) merkez-çevre ve yeni orta sınıf (16 Kasım), Güler (2025) kırsal gettolar (23 Kasım), Coşgun Solak (2025) ailenin sosyolojik dönüşümü (30 Kasım), Dik ve Suğur (2025) indirim marketlerinde genç prekarya (7 Aralık).
+Haftanın kitapları: Berger ve Luckmann, Gerçekliğin Sosyal İnşası (16 Kasım), Goffman, Günlük Yaşamda Benliğin Sunumu (23 Kasım), Hoggart, Okuryazarlığın Kullanımları (30 Kasım, kütüphaneye de eklendi), Sennett, Karakter Aşınması (7 Aralık, kütüphaneye de eklendi).
 
 ## Kütüphane
 
@@ -27,26 +27,27 @@ Genişletme sırası:
 
 ## Sıradakiler
 
-1. Hannah Arendt (siyaset kuramı, kamusal alan, kötülüğün sıradanlığı)
-2. Pitirim Sorokin (toplumsal hareketlilik, kültür dinamikleri)
-3. Niklas Luhmann (sistem kuramı)
-4. Theodor W. Adorno ve Max Horkheimer (kültür endüstrisi)
-5. Nilüfer Göle (modernlik, kamusal alanda İslam)
-6. Immanuel Wallerstein (dünya sistemi kuramı)
-7. Henri Lefebvre (mekânın üretimi, kent hakkı)
-8. Pierre Bourdieu dışındaki sermaye kuramcıları: Robert Putnam ve James Coleman (sosyal sermaye)
-9. Alfred Schütz (fenomenolojik sosyoloji)
-10. Harold Garfinkel (etnometodoloji)
-11. Herbert Blumer (sembolik etkileşimcilik)
-12. Raymond Williams ve Stuart Hall (kültürel çalışmalar)
-13. Simone de Beauvoir (feminist kuram)
-14. Patricia Hill Collins (kesişimsellik)
-15. Arlie Hochschild (duygu emeği)
-16. Richard Sennett (karakter aşınması, kent)
-17. Hartmut Rosa (hızlanma, rezonans)
-18. Sabri F. Ülgener (zihniyet, iktisat sosyolojisi)
+1. Pitirim Sorokin (toplumsal hareketlilik, kültür dinamikleri)
+2. Niklas Luhmann (sistem kuramı)
+3. Theodor W. Adorno ve Max Horkheimer (kültür endüstrisi)
+4. Nilüfer Göle (modernlik, kamusal alanda İslam)
+5. Immanuel Wallerstein (dünya sistemi kuramı)
+6. Henri Lefebvre (mekânın üretimi, kent hakkı)
+7. Pierre Bourdieu dışındaki sermaye kuramcıları: Robert Putnam ve James Coleman (sosyal sermaye)
+8. Alfred Schütz (fenomenolojik sosyoloji)
+9. Harold Garfinkel (etnometodoloji)
+10. Herbert Blumer (sembolik etkileşimcilik)
+11. Raymond Williams ve Stuart Hall (kültürel çalışmalar)
+12. Simone de Beauvoir (feminist kuram)
+13. Patricia Hill Collins (kesişimsellik)
+14. Arlie Hochschild (duygu emeği)
+15. Richard Sennett (karakter aşınması, kent)
+16. Hartmut Rosa (hızlanma, rezonans)
+17. Sabri F. Ülgener (zihniyet, iktisat sosyolojisi)
 
 ## Eklenenler
+
+7 Aralık 2026: Hannah Arendt ve kötülüğün sıradanlığı kavramı eklendi. Arendt ve Sennett kütüphaneye kuramcı olarak girdi.
 
 30 Kasım 2026: Mübeccel Kıray ve tampon mekanizma kavramı eklendi.
 
