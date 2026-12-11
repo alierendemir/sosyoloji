@@ -90,6 +90,7 @@ main { max-width: 760px; margin: 0 auto; padding: 16px; outline: none; }
   border: 1px solid var(--cizgi); background: var(--yuzey); color: var(--metin);
 }
 .arama:focus { outline: 2px solid var(--vurgu); outline-offset: 1px; }
+a:focus-visible, button:focus-visible, select:focus-visible, textarea:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--vurgu); outline-offset: 2px; }
 
 .kart {
   background: var(--yuzey); border: 1px solid var(--cizgi); border-radius: var(--yaricap);

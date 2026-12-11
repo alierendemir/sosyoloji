@@ -295,8 +295,8 @@
   }
 
   function yildizlar(puan, etkin) {
-    var h = '<div class="kt-yildizlar" role="radiogroup" aria-label="Puan">';
-    for (var i = 1; i <= 5; i++) h += '<button type="button" class="kt-yildiz' + (i <= puan ? " dolu" : "") + '" data-puan="' + i + '" aria-label="' + i + ' yıldız"' + (etkin ? "" : " disabled") + ">★</button>";
+    var h = '<div class="kt-yildizlar" role="group" aria-label="Puan">';
+    for (var i = 1; i <= 5; i++) h += '<button type="button" class="kt-yildiz' + (i <= puan ? " dolu" : "") + '" data-puan="' + i + '" aria-label="' + i + ' yıldız" aria-pressed="' + (i <= puan) + '"' + (etkin ? "" : " disabled") + ">★</button>";
     return h + "</div>";
   }
 
@@ -367,7 +367,7 @@
     yer.querySelectorAll(".kt-yildiz").forEach(function (y) {
       y.addEventListener("click", function () {
         var p = +y.getAttribute("data-puan"); puan = puan === p ? 0 : p;
-        yer.querySelectorAll(".kt-yildiz").forEach(function (z) { z.classList.toggle("dolu", +z.getAttribute("data-puan") <= puan); });
+        yer.querySelectorAll(".kt-yildiz").forEach(function (z) { var d = +z.getAttribute("data-puan") <= puan; z.classList.toggle("dolu", d); z.setAttribute("aria-pressed", String(d)); });
       });
     });
     var bs = document.getElementById("kt-baski");
@@ -402,7 +402,7 @@
       [["Toplam okunan", s.okudum], ["Bu yıl okunan", s.buYil], ["Şu anda okunan", s.okuyorum], ["Okunmak istenen", s.istiyorum], ["Okunan sayfa", s.sayfa]].map(function (x) { return '<div class="kart"><b>' + x[1].toLocaleString("tr") + "</b><span>" + x[0] + "</span></div>"; }).join("") + "</div>" +
       '<div class="bolum"><h2>En çok okuduğum kuramcılar</h2>' + (s.enCok.length ? s.enCok.map(function (x) { return '<a class="kart kart-link kt-kuramci-satir" href="#/kutuphane/kuramci/' + x.k.id + '"><b>' + esc(x.k.ad) + '</b><span class="soluk kucuk">' + x.n + " kitap</span></a>"; }).join("") : '<p class="soluk">Okuduğun kitapları işaretledikçe burada görünecek.</p>') + "</div>" +
       '<div class="bolum"><h2>Yedekleme</h2><p class="soluk kucuk">Kitaplığın yalnızca bu cihazda saklanır. Telefon değiştirirken ya da tarayıcı verilerini silmeden önce yedek al.</p>' +
-      '<div class="dugme-sira"><button class="dugme" id="kt-yedek-al">Yedek dosyası indir</button><label class="dugme" for="kt-yedek-yukle">Yedekten geri yükle</label><input type="file" id="kt-yedek-yukle" accept="application/json,.json" hidden></div></div>';
+      '<div class="dugme-sira"><button class="dugme" id="kt-yedek-al">Yedek dosyası indir</button><button type="button" class="dugme" id="kt-yedek-sec">Yedekten geri yükle</button><input type="file" id="kt-yedek-yukle" accept="application/json,.json" hidden></div></div>';
     document.getElementById("kt-hedef-kaydet").addEventListener("click", function () {
       var k = kitaplik(); k.hedefler[y] = parseInt(document.getElementById("kt-hedef").value, 10) || 0; kitaplikYaz(k);
       S().bildir("Hedef kaydedildi"); profilSayfa();
@@ -412,6 +412,7 @@
       var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "sosyoloji-kitapligim-" + bugun() + ".json";
       document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
     });
+    document.getElementById("kt-yedek-sec").addEventListener("click", function () { document.getElementById("kt-yedek-yukle").click(); });
     document.getElementById("kt-yedek-yukle").addEventListener("change", function (ev) {
       var f = ev.target.files[0]; if (!f) return;
       var rd = new FileReader();

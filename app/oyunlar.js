@@ -76,7 +76,7 @@
           eslesen++;
           a1.classList.add("tamam"); a2.classList.add("tamam");
           var c = ciftler[k1.cift];
-          document.getElementById("eslesme-not").innerHTML = '<div class="kart kucuk"><b>' + e(c.kavram.ad) + "</b> · " + e(c.kuramci.ad) + '<br><span class="soluk">' + e(c.kavram.tanim.split(/(?<=\.)\s/)[0]) + "</span></div>";
+          document.getElementById("eslesme-not").innerHTML = '<div class="kart kucuk"><b>' + e(c.kavram.ad) + "</b> · " + e(c.kuramci.ad) + '<br><span class="soluk">' + e(sc.ilkCumle(c.kavram.tanim)) + "</span></div>";
           bilgi();
           if (eslesen === 6) {
             setTimeout(function () {
@@ -206,9 +206,9 @@
         }).join("");
       }
       function tanimMaskeli() {
-        var c = k.tanim.split(/(?<=\.)\s/)[0];
+        var c = sc.ilkCumle(k.tanim);
         k.ad.split(" (")[0].split(/\s+/).filter(function (w) { return w.length > 3; }).forEach(function (w) {
-          c = c.replace(new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi"), "……");
+          c = sc.kelimeGizle(c, w);
         });
         return c;
       }
