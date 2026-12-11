@@ -28,6 +28,23 @@
     for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
     return a;
   }
+  /* Metnin ilk cümlesi. Eski iPhone'larda (iOS 16.4 öncesi Safari) geriye bakan düzenli ifade
+     (?<=…) desteklenmediği ve dosyanın tamamını çalışmaz hâle getirdiği için onsuz yazıldı. */
+  function ilkCumle(s) {
+    var m = String(s).match(/^[\s\S]*?\.(?=\s|$)/);
+    return m ? m[0] : String(s);
+  }
+  /* Metindeki kelimeyi büyük-küçük harf ayırt etmeden "……" ile gizler. Türkçe İ/ı harfleri için
+     karşılaştırma tr yerel ayarıyla yapılır. Böylece "İşlev" gizlenirken "işlev" açıkta kalmaz. */
+  function kelimeGizle(metin, kelime) {
+    var kucukMetin = kucuk(metin), kucukKelime = kucuk(kelime);
+    if (!kucukKelime || kucukMetin.length !== metin.length || kucukKelime.length !== kelime.length) {
+      return metin.replace(new RegExp(kelime.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi"), "……");
+    }
+    var sonuc = "", i = 0, j;
+    while ((j = kucukMetin.indexOf(kucukKelime, i)) !== -1) { sonuc += metin.slice(i, j) + "……"; i = j + kucukKelime.length; }
+    return sonuc + metin.slice(i);
+  }
   function bildir(m) {
     var b = document.getElementById("bildirim");
     b.textContent = m; b.classList.add("goster");
@@ -176,7 +193,7 @@
     var alanlar = ["Tümü"].concat(KV.map(function (k) { return k.alan; }).filter(function (v, i, a) { return a.indexOf(v) === i; }).sort(function (a, b) { return a.localeCompare(b, "tr"); }));
     return '<h1>Kavramlar</h1><input class="arama" id="kavram-arama" type="search" placeholder="Kavram ara…" aria-label="Kavram ara">' +
       '<div class="filtre" role="group" aria-label="Alan filtresi">' + alanlar.map(function (a) {
-        return '<button data-alan="' + esc(a) + '" class="' + (a === kavramFiltre ? "secili" : "") + '">' + esc(a) + "</button>";
+        return '<button data-alan="' + esc(a) + '" class="' + (a === kavramFiltre ? "secili" : "") + '" aria-pressed="' + (a === kavramFiltre) + '">' + esc(a) + "</button>";
       }).join("") + '</div><div id="kavram-liste"></div>';
   }
   function kavramlarBagla() {
@@ -192,7 +209,7 @@
     document.querySelectorAll(".filtre button").forEach(function (b) {
       b.addEventListener("click", function () {
         kavramFiltre = b.getAttribute("data-alan");
-        document.querySelectorAll(".filtre button").forEach(function (x) { x.classList.toggle("secili", x === b); });
+        document.querySelectorAll(".filtre button").forEach(function (x) { x.classList.toggle("secili", x === b); x.setAttribute("aria-pressed", String(x === b)); });
         ciz();
       });
     });
@@ -281,10 +298,10 @@
     // 2. tanım -> kavram
     KV.forEach(function (k) {
       tipler.push(function () {
-        var cumle = k.tanim.split(/(?<=\.)\s/)[0];
+        var cumle = ilkCumle(k.tanim);
         var kok = k.ad.split(" (")[0];
         kok.split(/\s+/).filter(function (w) { return w.length > 3 && w !== "ve"; }).forEach(function (w) {
-          var re = new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi"); cumle = cumle.replace(re, "……");
+          cumle = kelimeGizle(cumle, w);
         });
         var yanlis = karistir(KV.filter(function (x) { return x.id !== k.id; })).slice(0, 3).map(function (x) { return x.ad; });
         return { soru: "Aşağıdaki tanım hangi kavrama aittir?\n\n" + cumle, dogru: k.ad, secenekler: karistir([k.ad].concat(yanlis)), aciklama: k.tanim, link: "#/kavram/" + k.id };
@@ -490,7 +507,7 @@
       '<p><a href="gizlilik.html">Gizlilik politikasının tamamı</a></p></div>' +
       '<div class="bolum"><h2>Kaynaklar hakkında not</h2><p>Kuramcıların eserlerinde özgün ad ve ilk yayın yılı verilmiştir. Türkçe baskılar için yayınevi ve yıl bilgisi baskıya göre değiştiğinden kaynakçana elindeki baskının künyesini yazman önerilir. Makale özetleri makalelerin kendi özetlerine dayanarak hazırlanmış kısa tanıtımlardır.</p></div>' +
       '<div class="bolum"><h2>Görünüm</h2><div class="dugme-sira"><button class="dugme" data-tema="">Sistem</button><button class="dugme" data-tema="light">Açık</button><button class="dugme" data-tema="dark">Koyu</button></div></div>' +
-      '<p class="alt-not">Sürüm 2.2 · © 2026 Ali Eren Demir · <a href="#/yonetim">Yönetici</a></p>';
+      '<p class="alt-not">Sürüm 2.2.1 · © 2026 Ali Eren Demir · <a href="#/yonetim">Yönetici</a></p>';
   }
   function hakkindaBagla() {
     var pd = document.getElementById("paylas");
@@ -540,7 +557,7 @@
     return '<div class="bolum"><h2>Bu hafta</h2>' +
       (mk ? '<a class="kart kart-link" href="#/haftalik"><div class="soluk kucuk">📄 Haftanın makalesi</div><h3 style="margin-top:4px">' + esc(mk.baslik) + '</h3><div class="soluk kucuk">' + esc(mk.yazarlar.map(function (y) { return y[1] + " " + y[0]; }).join(", ")) + " · " + esc(mk.dergi) + ", " + mk.yil + "</div></a>" : "") +
       (k ? '<a class="kart kart-link" href="#/haftalik"><div class="soluk kucuk">📚 Haftanın kitabı</div><h3 style="margin-top:4px">' + esc(k.ad) + '</h3><div class="soluk kucuk">' + esc(k.yazarlar.map(function (y) { return y[1] + " " + y[0]; }).join(" ve ")) + "</div></a>" : "") +
-      (il ? '<a class="kart kart-link" href="#/il/' + il.id + '"><div class="soluk kucuk">🗺️ İllerin tarihsel sosyolojisi · ' + esc(il.plaka) + '</div><h3 style="margin-top:4px">' + esc(il.ad) + '</h3><p class="kucuk" style="margin:0">' + esc(il.ozet.split(/(?<=\.)\s/)[0]) + "</p></a>" : "") +
+      (il ? '<a class="kart kart-link" href="#/il/' + il.id + '"><div class="soluk kucuk">🗺️ İllerin tarihsel sosyolojisi · ' + esc(il.plaka) + '</div><h3 style="margin-top:4px">' + esc(il.ad) + '</h3><p class="kucuk" style="margin:0">' + esc(ilkCumle(il.ozet)) + "</p></a>" : "") +
       '<a class="kucuk" href="#/haftalik">Önceki haftalar →</a></div>';
   }
   function haftalikSayfa() {
@@ -624,10 +641,14 @@
     }
   });
 
-  window.SC = { esc: esc, karistir: karistir, oku: oku, yaz: yaz, bildir: bildir, kopyala: kopyala, KR: KR, KV: KV, kuramciById: kuramciById, kavramById: kavramById };
+  window.SC = { esc: esc, ilkCumle: ilkCumle, kelimeGizle: kelimeGizle, karistir: karistir, oku: oku, yaz: yaz, bildir: bildir, kopyala: kopyala, KR: KR, KV: KV, kuramciById: kuramciById, kavramById: kavramById };
 
   temaUygula(oku("tema", ""));
-  window.addEventListener("hashchange", yonlendir);
+  /* Sayfa değişince ekran okuyucu ve klavye kullanıcıları yeni içeriğin başından devam etsin */
+  window.addEventListener("hashchange", function () {
+    yonlendir();
+    try { $icerik.focus({ preventScroll: true }); } catch (e) { $icerik.focus(); }
+  });
   yonlendir();
 
   if ("serviceWorker" in navigator && location.protocol !== "file:") {

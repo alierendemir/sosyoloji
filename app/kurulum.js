@@ -41,7 +41,8 @@
     ".indir-pencere .dugme{width:100%;justify-content:center;padding:12px;font-size:1rem;margin-top:8px}" +
     ".indir-kapat{display:block;width:100%;background:none;border:none;color:var(--metin-soluk);padding:12px;margin-top:6px;font-size:.95rem;cursor:pointer;font-family:inherit}" +
     ".indir-ikon{display:inline-block;vertical-align:middle;width:18px;height:18px}" +
-    ".indir-not{font-size:.85rem;color:var(--metin-soluk)}";
+    ".indir-not{font-size:.85rem;color:var(--metin-soluk)}" +
+    ".indir-pencere:focus{outline:none}";
   document.head.appendChild(stil);
 
   var PAYLAS_IKON = '<svg class="indir-ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4M5 11v9h14v-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -96,9 +97,16 @@
       '<button class="dugme" id="indir-kopyala">Bağlantıyı kopyala</button>';
   }
 
+  var oncekiOdak = null;
+  function escKapat(e) { if (e.key === "Escape" || e.key === "Esc") kapat(true); }
   function kapat(hatirla) {
     var a = document.getElementById("indir-arka");
-    if (a) a.remove();
+    if (a) {
+      a.remove();
+      document.removeEventListener("keydown", escKapat);
+      if (oncekiOdak && oncekiOdak.focus) { try { oncekiOdak.focus(); } catch (e) { /* */ } }
+      oncekiOdak = null;
+    }
     if (hatirla) yaz("indir-ertele", String(Date.now()));
   }
 
@@ -113,8 +121,11 @@
     var arka = document.createElement("div");
     arka.className = "indir-arka"; arka.id = "indir-arka";
     arka.setAttribute("role", "dialog"); arka.setAttribute("aria-modal", "true"); arka.setAttribute("aria-label", "Uygulamayı indir");
-    arka.innerHTML = '<div class="indir-pencere">' + icerik() + '<button class="indir-kapat" id="indir-devam">Tarayıcıda devam et</button></div>';
+    arka.innerHTML = '<div class="indir-pencere" tabindex="-1">' + icerik() + '<button class="indir-kapat" id="indir-devam">Tarayıcıda devam et</button></div>';
+    oncekiOdak = document.activeElement;
     document.body.appendChild(arka);
+    document.addEventListener("keydown", escKapat);
+    try { arka.querySelector(".indir-pencere").focus({ preventScroll: true }); } catch (e) { /* */ }
     arka.addEventListener("click", function (e) { if (e.target === arka) kapat(true); });
     document.getElementById("indir-devam").addEventListener("click", function () { kapat(true); });
     var k = document.getElementById("indir-kopyala"); if (k) k.addEventListener("click", kopyala);

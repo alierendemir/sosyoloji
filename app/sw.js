@@ -1,5 +1,5 @@
 /* Çevrimdışı çalışma için önbellek. Aynı adreste Türkü Defteri de yayınlandığı için yalnızca "sosyoloji-" ile başlayan eski önbellekler silinir. Önce ağdan güncel dosya istenir, internet yoksa önbellekteki kopya kullanılır. İçerik güncellendiğinde SURUM değerini artır. */
-var SURUM = "sosyoloji-v11";
+var SURUM = "sosyoloji-v12";
 var DOSYALAR = [
   "./",
   "index.html",
@@ -18,7 +18,8 @@ var DOSYALAR = [
   "data/rehber.js",
   "data/haftalik.js",
   "icons/icon-192.png",
-  "icons/icon-512.png"
+  "icons/icon-512.png",
+  "icons/maskable-512.png"
 ];
 
 self.addEventListener("install", function (e) {
