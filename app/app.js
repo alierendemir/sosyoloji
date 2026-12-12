@@ -156,6 +156,7 @@
       '<div class="sosyal-kart"><a class="sosyal-dugme ig" href="https://www.instagram.com/sosyolojikdusun/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg>Instagram</a>' +
       '<a class="sosyal-dugme yt" href="https://www.youtube.com/@sosyolojikdusun" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9l5 3-5 3z" fill="var(--yuzey)"/></svg>YouTube</a></div></div>' +
       buHaftaBlok() +
+      (window.OGREN ? window.OGREN.anaSayfaBlok() : "") +
       '<div class="bolum"><h2>Günün kavramı</h2><a class="kart kart-link" href="#/kavram/' + g.id + '"><h3>' + esc(g.ad) + '</h3><p class="kucuk" style="margin:0">' + esc(g.tanim) + "</p></a></div>" +
       '<div class="izgara">' +
       '<a class="kutucuk" href="#/kutuphane"><b>Kütüphane</b><span>Kuramcıların kitapları ve okuma takibin</span></a>' +
@@ -163,6 +164,8 @@
       '<a class="kutucuk" href="#/kuramcilar"><b>' + KR.length + ' kuramcı</b><span>Fikirler, eserler ve Türkçe kaynaklar</span></a>' +
       '<a class="kutucuk" href="#/makaleler"><b>' + MK.length + ' makale</b><span>Künyesi doğrulanmış Türkçe çalışmalar</span></a>' +
       '<a class="kutucuk" href="#/oyunlar"><b>Oyunlar</b><span>Test, hafıza kartları ve daha fazlası</span></a>' +
+      '<a class="kutucuk" href="#/paketler"><b>Ders paketleri</b><span>Bir dersin kuramcı, kavram ve testi tek bağlantıda</span></a>' +
+      '<a class="kutucuk" href="#/harita"><b>Kavram haritası</b><span>Kavramlar ve kuramcılar arasındaki bağlar</span></a>' +
       '<a class="kutucuk" href="#/tez"><b>Tezine ekle</b><span>Kuramsal çerçeve ve APA atıf</span></a>' +
       '<a class="kutucuk" href="#/listem"><b>Okuma listem</b><span>Kaydettiklerin</span></a>' +
       "</div>" +
@@ -226,6 +229,7 @@
       '<div class="bolum"><h2>Örnek</h2><div class="alinti">' + esc(k.ornek) + "</div></div>" +
       '<div class="bolum"><h2>Makalende nasıl kullanırsın?</h2><p>' + esc(k.kullanim) + "</p></div>" +
       (k.iliskili && k.iliskili.length ? '<div class="bolum"><h2>İlişkili kavramlar</h2>' + kavramEtiketleri(k.iliskili) + "</div>" : "") +
+      '<div class="dugme-sira"><a class="dugme" href="#/harita/kavram/' + k.id + '">Kavram haritasında gör</a></div>' +
       (ilgiliMakale.length ? '<div class="bolum"><h2>Türkçe okuma önerileri</h2>' + ilgiliMakale.map(makaleKart).join("") + "</div>" : "");
   }
 
@@ -253,7 +257,7 @@
       '<p class="soluk">' + esc(k.yillar) + " · " + esc(k.ulke) + "<br>" + esc(k.ekol) + "</p>" +
       "<p>" + esc(k.ozet) + "</p>" +
       '<div class="bolum"><h2>Temel fikirler</h2><ul class="duz">' + k.fikirler.map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + "</ul></div>" +
-      '<div class="bolum"><h2>Kavramları</h2>' + kavramEtiketleri(k.kavramlar) + "</div>" +
+      '<div class="bolum"><h2>Kavramları</h2>' + kavramEtiketleri(k.kavramlar) + '<div class="dugme-sira"><a class="dugme" href="#/harita/kuramci/' + k.id + '">Kavram haritasında gör</a></div></div>' +
       '<div class="bolum"><h2>Temel eserleri</h2>' + k.eserler.map(function (e) {
         return '<div class="kart"><b>' + esc(e.tr || e.orijinal) + "</b>" +
           (e.tr && e.tr !== e.orijinal ? '<div class="soluk kucuk">Özgün adı: ' + esc(e.orijinal) + "</div>" : "") +
@@ -285,18 +289,22 @@
   }
 
   /* ---------- test ---------- */
-  function soruUret() {
+  // filtre: { kuramcilar: [...], kavramlar: [...] } verilirse yalnızca bu konulardan soru üretilir.
+  function soruUret(filtre, adet) {
     var tipler = [];
+    function kavramVar(id) { return !filtre || (filtre.kavramlar || []).indexOf(id) !== -1; }
+    function kuramciVar(id) { return !filtre || (filtre.kuramcilar || []).indexOf(id) !== -1; }
     // 1. kavram -> kuramcı
     KV.forEach(function (k) {
-      var dogru = kuramciById[k.kuramci[0]]; if (!dogru) return;
+      var dogru = kuramciById[k.kuramci[0]]; if (!dogru || !kavramVar(k.id)) return;
       tipler.push(function () {
         var yanlis = karistir(KR.filter(function (x) { return k.kuramci.indexOf(x.id) === -1; })).slice(0, 3).map(function (x) { return x.ad; });
-        return { soru: "\"" + k.ad + "\" kavramı en çok hangi düşünürle ilişkilendirilir?", dogru: dogru.ad, secenekler: karistir([dogru.ad].concat(yanlis)), aciklama: k.tanim, link: "#/kavram/" + k.id };
+        return { soru: "\"" + k.ad + "\" kavramı en çok hangi düşünürle ilişkilendirilir?", dogru: dogru.ad, secenekler: karistir([dogru.ad].concat(yanlis)), aciklama: k.tanim, link: "#/kavram/" + k.id, konu: { tur: "kavram", id: k.id } };
       });
     });
     // 2. tanım -> kavram
     KV.forEach(function (k) {
+      if (!kavramVar(k.id)) return;
       tipler.push(function () {
         var cumle = ilkCumle(k.tanim);
         var kok = k.ad.split(" (")[0];
@@ -304,49 +312,59 @@
           cumle = kelimeGizle(cumle, w);
         });
         var yanlis = karistir(KV.filter(function (x) { return x.id !== k.id; })).slice(0, 3).map(function (x) { return x.ad; });
-        return { soru: "Aşağıdaki tanım hangi kavrama aittir?\n\n" + cumle, dogru: k.ad, secenekler: karistir([k.ad].concat(yanlis)), aciklama: k.tanim, link: "#/kavram/" + k.id };
+        return { soru: "Aşağıdaki tanım hangi kavrama aittir?\n\n" + cumle, dogru: k.ad, secenekler: karistir([k.ad].concat(yanlis)), aciklama: k.tanim, link: "#/kavram/" + k.id, konu: { tur: "kavram", id: k.id } };
       });
     });
     // 3. eser -> kuramcı
     KR.forEach(function (k) {
+      if (!kuramciVar(k.id)) return;
       k.eserler.forEach(function (e) {
         tipler.push(function () {
           var ad = e.tr || e.orijinal;
           var yanlis = karistir(KR.filter(function (x) { return x.id !== k.id; })).slice(0, 3).map(function (x) { return x.ad; });
-          return { soru: "\"" + ad + "\" adlı eser kime aittir?", dogru: k.ad, secenekler: karistir([k.ad].concat(yanlis)), aciklama: k.ad + " (" + k.yillar + "), " + k.ekol + ".", link: "#/kuramci/" + k.id };
+          return { soru: "\"" + ad + "\" adlı eser kime aittir?", dogru: k.ad, secenekler: karistir([k.ad].concat(yanlis)), aciklama: k.ad + " (" + k.yillar + "), " + k.ekol + ".", link: "#/kuramci/" + k.id, konu: { tur: "kuramci", id: k.id } };
         });
       });
     });
     // 4. fikir -> kuramcı
     KR.forEach(function (k) {
+      if (!kuramciVar(k.id)) return;
       k.fikirler.forEach(function (f) {
         tipler.push(function () {
           var yanlis = karistir(KR.filter(function (x) { return x.id !== k.id; })).slice(0, 3).map(function (x) { return x.ad; });
-          return { soru: "Aşağıdaki düşünce hangi kuramcıya aittir?\n\n" + f, dogru: k.ad, secenekler: karistir([k.ad].concat(yanlis)), aciklama: k.ozet, link: "#/kuramci/" + k.id };
+          return { soru: "Aşağıdaki düşünce hangi kuramcıya aittir?\n\n" + f, dogru: k.ad, secenekler: karistir([k.ad].concat(yanlis)), aciklama: k.ozet, link: "#/kuramci/" + k.id, konu: { tur: "kuramci", id: k.id } };
         });
       });
     });
-    return karistir(tipler).slice(0, 10).map(function (f) { return f(); });
+    return karistir(tipler).slice(0, adet || 10).map(function (f) { return f(); });
   }
 
   var test = null;
+  // tur: "genel" (kısa test), "tekrar" (aralıklı tekrar) ya da "paket" (ders paketi testi)
+  function testBaslat(sorular, tur, baslik) {
+    test = { sorular: sorular, i: 0, dogru: 0, tur: tur || "genel", baslik: baslik || "", yanlislar: [] };
+    soruCiz();
+    window.scrollTo(0, 0);
+  }
   function testSayfa() {
     var enIyi = oku("test-en-iyi", null);
-    return '<h1>Kısa test</h1><p class="soluk">Kavramlar, kuramcılar ve eserler üzerine rastgele seçilen 10 soru. Her turda farklı sorular gelir.</p>' +
+    var d = window.OGREN ? window.OGREN.tekrarDurum() : { bugun: [], sonraki: [] };
+    return '<h1>Kısa test</h1><p class="soluk">Kavramlar, kuramcılar ve eserler üzerine rastgele seçilen 10 soru. Her turda farklı sorular gelir. Yanlış yaptığın konular birkaç gün sonra yeniden sorulmak üzere tekrar listene eklenir.</p>' +
       (enIyi !== null ? '<p>En iyi sonucun: <b>' + enIyi + " / 10</b></p>" : "") +
       '<button class="dugme ana" id="test-basla">Teste başla</button>' +
-      '<div class="bolum"><h2>Konuya göre çalış</h2><p class="soluk kucuk">Bir kuramcının sayfasını okuduktan sonra testi çözmek öğrendiklerini pekiştirmene yardımcı olur.</p></div>';
+      '<div class="bolum"><h2>Aralıklı tekrar</h2><a class="kart kart-link" href="#/tekrar"><h3>Bugün tekrar edilecekler</h3><div class="soluk kucuk">' +
+      (d.bugun.length ? d.bugun.length + " konu seni bekliyor" : d.sonraki.length ? "Bugün tekrar yok · sırada " + d.sonraki.length + " konu var" : "Tekrar listen şimdilik boş") + "</div></a></div>" +
+      '<div class="bolum"><h2>Konuya göre çalış</h2><p class="soluk kucuk">Bir dersin kuramcı ve kavramlarından oluşan paket testleri.</p>' +
+      (window.PAKETLER || []).map(function (p) { return '<a class="etiket" href="#/paket/' + esc(p.id) + '">' + esc(p.ad) + "</a>"; }).join("") + "</div>";
   }
   function testBagla() {
-    document.getElementById("test-basla").addEventListener("click", function () {
-      test = { sorular: soruUret(), i: 0, dogru: 0 };
-      soruCiz();
-    });
+    document.getElementById("test-basla").addEventListener("click", function () { testBaslat(soruUret(null, 10), "genel"); });
   }
   function soruCiz() {
     var s = test.sorular[test.i];
     var parcalar = s.soru.split("\n\n");
-    $icerik.innerHTML = '<div class="ilerleme"><div style="width:' + (test.i * 10) + '%"></div></div>' +
+    $icerik.innerHTML = '<div class="ilerleme" role="progressbar" aria-label="Test ilerlemesi" aria-valuemin="0" aria-valuemax="' + test.sorular.length + '" aria-valuenow="' + test.i + '"><div style="width:' + (test.i / test.sorular.length * 100) + '%"></div></div>' +
+      (test.tur === "tekrar" ? '<p class="soluk kucuk">🔁 Aralıklı tekrar</p>' : test.tur === "paket" ? '<p class="soluk kucuk">' + esc(test.baslik) + " · Paket testi</p>" : "") +
       '<p class="soluk kucuk">Soru ' + (test.i + 1) + " / " + test.sorular.length + "</p>" +
       '<div class="soru">' + esc(parcalar[0]) + "</div>" +
       (parcalar[1] ? '<div class="alinti">' + esc(parcalar[1]) + "</div>" : "") +
@@ -355,7 +373,8 @@
     document.querySelectorAll(".secenek").forEach(function (b) {
       b.addEventListener("click", function () {
         var secim = s.secenekler[+b.getAttribute("data-i")];
-        var dogruMu = secim === s.dogru; if (dogruMu) test.dogru++;
+        var dogruMu = secim === s.dogru; if (dogruMu) test.dogru++; else test.yanlislar.push(s);
+        if (window.OGREN) window.OGREN.tekrarKaydet(s.konu, dogruMu);
         document.querySelectorAll(".secenek").forEach(function (x) {
           x.disabled = true;
           var o = s.secenekler[+x.getAttribute("data-i")];
@@ -373,14 +392,22 @@
     });
   }
   function sonucCiz() {
-    var enIyi = oku("test-en-iyi", 0);
-    if (test.dogru > enIyi) yaz("test-en-iyi", test.dogru);
-    var yorum = test.dogru >= 9 ? "Harika bir sonuç. Kavramlara oldukça hâkimsin." :
-      test.dogru >= 6 ? "İyi bir sonuç. Yanlış yaptığın konulara kısa bir göz atmak işini kolaylaştırır." :
+    var n = test.sorular.length, oran = n ? test.dogru / n : 0;
+    if (test.tur === "genel") { var enIyi = oku("test-en-iyi", 0); if (test.dogru > enIyi) yaz("test-en-iyi", test.dogru); }
+    var yorum = oran >= 0.9 ? "Harika bir sonuç. Kavramlara oldukça hâkimsin." :
+      oran >= 0.6 ? "İyi bir sonuç. Yanlış yaptığın konulara kısa bir göz atmak işini kolaylaştırır." :
       "Kuramcı sayfalarını gözden geçirip yeniden denemek iyi bir fikir olabilir.";
-    $icerik.innerHTML = '<h1>Test tamamlandı</h1><div class="skor">' + test.dogru + " / 10</div><p style=\"text-align:center\">" + yorum + "</p>" +
-      '<div class="dugme-sira" style="justify-content:center"><button class="dugme ana" id="yeniden">Yeni test</button><a class="dugme" href="#/kuramcilar">Kuramcılara dön</a></div>';
-    document.getElementById("yeniden").addEventListener("click", function () { test = { sorular: soruUret(), i: 0, dogru: 0 }; soruCiz(); });
+    var gor = {}, yanlisKonu = test.yanlislar.filter(function (s) { var a = s.link; if (gor[a]) return false; gor[a] = 1; return true; });
+    var onceki = { tur: test.tur, baslik: test.baslik, sorular: test.sorular };
+    $icerik.innerHTML = '<h1>' + (test.tur === "tekrar" ? "Tekrar tamamlandı" : "Test tamamlandı") + '</h1><div class="skor">' + test.dogru + " / " + n + "</div><p style=\"text-align:center\">" + yorum + "</p>" +
+      (yanlisKonu.length ? '<div class="bolum"><h2>Yanlış yaptığın konular</h2><p class="soluk kucuk">Bu konular birkaç gün sonra yeniden sorulmak üzere tekrar listene eklendi.</p>' +
+        yanlisKonu.map(function (s) { return '<a class="kart kart-link" href="' + s.link + '"><h3>' + esc(s.dogru) + '</h3><div class="soluk kucuk">' + esc(ilkCumle(s.aciklama)) + "</div></a>"; }).join("") + "</div>" : "") +
+      '<div class="dugme-sira" style="justify-content:center"><button class="dugme ana" id="yeniden">' + (test.tur === "tekrar" ? "Tekrar listesine dön" : "Yeni test") + '</button><a class="dugme" href="#/tekrar">Bugün tekrar edilecekler</a></div>';
+    document.getElementById("yeniden").addEventListener("click", function () {
+      if (onceki.tur === "tekrar") { location.hash = "#/tekrar"; return; }
+      if (onceki.tur === "paket") { var f = { kuramcilar: [], kavramlar: [] }; onceki.sorular.forEach(function (s) { if (s.konu) f[s.konu.tur === "kavram" ? "kavramlar" : "kuramcilar"].push(s.konu.id); }); testBaslat(soruUret(f, 10), "paket", onceki.baslik); return; }
+      testBaslat(soruUret(null, 10), "genel");
+    });
   }
 
   /* ---------- tezine ekle ---------- */
@@ -502,12 +529,12 @@
       "<li>" + KV.length + " kavram için tanım, örnek ve makalede kullanım önerisi</li>" +
       "<li>" + KR.length + " kuramcı için temel fikirler, eserler ve tez önerileri</li>" +
       "<li>" + MK.length + " Türkçe makale (künyeler DergiPark üzerindeki makale sayfalarından doğrulanmıştır)</li>" +
-      "<li>Kısa testler, dört sosyoloji oyunu, tez yazım rehberi ve APA atıf oluşturucu</li></ul></div>" +
+      "<li>Kısa testler, aralıklı tekrar, ders paketleri, kavram haritası, dört sosyoloji oyunu, tez yazım rehberi ve APA atıf oluşturucu</li></ul></div>" +
       '<div class="bolum"><h2>Gizlilik</h2><p>Uygulama hiçbir kişisel veri toplamaz, hesap istemez ve reklam içermez. Okuma listen, test sonucun ve kütüphanedeki kitaplığın yalnızca cihazındaki tarayıcı belleğinde tutulur ve hiçbir sunucuya gönderilmez. Kitap kapakları Open Library\'nin kapak servisinden yüklenir. Makale bağlantılarına dokunduğunda ilgili dergi sayfası tarayıcında açılır.</p>' +
       '<p><a href="gizlilik.html">Gizlilik politikasının tamamı</a></p></div>' +
       '<div class="bolum"><h2>Kaynaklar hakkında not</h2><p>Kuramcıların eserlerinde özgün ad ve ilk yayın yılı verilmiştir. Türkçe baskılar için yayınevi ve yıl bilgisi baskıya göre değiştiğinden kaynakçana elindeki baskının künyesini yazman önerilir. Makale özetleri makalelerin kendi özetlerine dayanarak hazırlanmış kısa tanıtımlardır.</p></div>' +
       '<div class="bolum"><h2>Görünüm</h2><div class="dugme-sira"><button class="dugme" data-tema="">Sistem</button><button class="dugme" data-tema="light">Açık</button><button class="dugme" data-tema="dark">Koyu</button></div></div>' +
-      '<p class="alt-not">Sürüm 2.2.1 · © 2026 Ali Eren Demir · <a href="#/yonetim">Yönetici</a></p>';
+      '<p class="alt-not">Sürüm 2.3 · © 2026 Ali Eren Demir · <a href="#/yonetim">Yönetici</a></p>';
   }
   function hakkindaBagla() {
     var pd = document.getElementById("paylas");
@@ -613,7 +640,10 @@
       case "hakkinda": menu = ""; html = hakkindaSayfa(); bagla = hakkindaBagla; break;
       case "kutuphane": menu = "kutuphane"; html = ""; bagla = function () { if (window.KUTUPHANE) window.KUTUPHANE.ciz(p); }; break;
       case "yonetim": menu = ""; html = ""; bagla = function () { if (window.YONETIM) window.YONETIM.ciz(p); }; break;
-      default: html = bulunamadi();
+      default:
+        var ek = window.OGREN && window.OGREN.sayfalar[p[0].split("?")[0]];
+        if (ek) { menu = ek.menu; html = ""; bagla = function () { ek.ciz(p); }; }
+        else html = bulunamadi();
     }
     $icerik.innerHTML = html;
     if (bagla) bagla();
@@ -641,7 +671,8 @@
     }
   });
 
-  window.SC = { esc: esc, ilkCumle: ilkCumle, kelimeGizle: kelimeGizle, karistir: karistir, oku: oku, yaz: yaz, bildir: bildir, kopyala: kopyala, KR: KR, KV: KV, kuramciById: kuramciById, kavramById: kavramById };
+  window.SC = { esc: esc, ilkCumle: ilkCumle, kelimeGizle: kelimeGizle, karistir: karistir, oku: oku, yaz: yaz, bildir: bildir, kopyala: kopyala, KR: KR, KV: KV, MK: MK, kuramciById: kuramciById, kavramById: kavramById,
+    sadelestir: sadelestir, kavramKart: kavramKart, kuramciKart: kuramciKart, makaleKart: makaleKart, gununKavrami: gununKavrami, soruUret: soruUret, testBaslat: testBaslat };
 
   temaUygula(oku("tema", ""));
   /* Sayfa değişince ekran okuyucu ve klavye kullanıcıları yeni içeriğin başından devam etsin */

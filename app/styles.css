@@ -304,3 +304,29 @@ input.girdi, select.girdi, textarea.girdi {
 .kt-ikili > * { min-width: 0; }
 .kt-ikili .girdi { min-width: 0; max-width: 100%; }
 input[type="date"].girdi { -webkit-appearance: none; appearance: none; min-height: 44px; }
+
+/* ---------- aralıklı tekrar, ders paketleri, kavram haritası (sürüm 2.3) ---------- */
+.tekrar-var { border-color: var(--vurgu); box-shadow: inset 4px 0 0 var(--vurgu); }
+fieldset.secim-liste { border: 1px solid var(--cizgi); border-radius: var(--yaricap); padding: 8px 12px 12px; margin: 14px 0 0; background: var(--yuzey); min-width: 0; }
+fieldset.secim-liste legend { font-weight: 600; padding: 0 6px; }
+.secim-satir { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid var(--cizgi); cursor: pointer; }
+.secim-satir:last-child { border-bottom: 0; }
+.secim-satir input { width: 20px; height: 20px; margin: 1px 0 0; flex: 0 0 auto; accent-color: var(--vurgu); }
+.secim-satir[hidden] { display: none; }
+.po-alt { position: sticky; bottom: 0; background: var(--zemin); padding: 10px 0 6px; border-top: 1px solid var(--cizgi); margin-top: 12px; }
+.harita { background: var(--yuzey); border: 1px solid var(--cizgi); border-radius: var(--yaricap); margin: 12px 0; overflow: hidden; }
+.harita-svg { display: block; width: 100%; height: auto; }
+.harita-svg line { stroke: var(--metin-soluk); stroke-opacity: .55; stroke-width: 1.2; }
+.harita-svg line.ikincil { stroke-dasharray: 3 3; stroke-opacity: .35; }
+.harita-svg .dugum circle { fill: var(--yuzey); stroke: var(--vurgu); stroke-width: 2; }
+.harita-svg .dugum.d-kuramci circle { fill: var(--vurgu-acik); }
+.harita-svg .dugum.merkez circle { fill: var(--vurgu); }
+.harita-svg .dugum text { fill: var(--metin); text-anchor: middle; paint-order: stroke; stroke: var(--yuzey); stroke-width: 3px; stroke-linejoin: round; }
+.harita-svg .dugum.merkez text { font-weight: 700; }
+.harita-svg .dugum:focus { outline: none; }
+.harita-svg .dugum:focus circle, .harita-svg .dugum:hover circle { stroke-width: 4; }
+.harita-svg .dugum:focus-visible circle { stroke: var(--metin); }
+.harita-lejant { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 10px; }
+.harita-lejant .nokta { display: inline-block; width: 11px; height: 11px; border-radius: 50%; border: 2px solid var(--vurgu); margin-right: 5px; vertical-align: -1px; }
+.harita-lejant .d-kuramci-n { background: var(--vurgu-acik); }
+.harita-lejant .d-kavram-n { background: var(--yuzey); }

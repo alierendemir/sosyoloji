@@ -61,14 +61,20 @@ Sürüm 1.1 ile dört oyun eklendi: Hafıza Kartları, Saha Notu, Zaman Çizelge
 
 Yeni oyun fikirleri:
 - Kim söyledi? Kuramcının bir fikrini okuyup sahibini bulma (zamanlı sürüm)
-- Kavram haritası: ilişkili kavramları birbirine bağlama
 - Ekol eşleştirme: kuramcıları ekollerine göre gruplama
+
+## Sürüm 2.3 (12 Aralık 2026): öğrenme araçları
+
+- **Aralıklı tekrar** (#/tekrar, `app/ogren.js`): Testte yanlış yanıtlanan kavram ya da kuramcı ertesi gün yeniden sorulur. Doğru yanıtlandıkça aralık 1, 3 ve 7 güne uzar, üç doğrudan sonra listeden çıkar. Kayıtlar cihazdaki `localStorage` içinde `tekrar` anahtarında tutulur. Ana sayfada "Bugün tekrar edilecekler" kartı vardır. Test sonunda yanlış yapılan konular listelenir.
+- **Ders paketleri** (#/paketler, `app/data/paketler.js`): Değişim Sosyolojisi, Bilgi Sosyolojisi, Klasik ve Çağdaş Kuramlar, Mikro Sosyoloji, Siyaset Sosyolojisi, Türk Sosyolojisi ve İşlevselcilik paketleri. Her paket kuramcı, kavram, makale, paket testi ve harita bağlantısı içerir. #/paket-olustur ile kullanıcı kendi paketini kurar, paket `#/paket/ozel?ad=…&q=…&k=…` biçiminde paylaşılabilir bir bağlantıya dönüşür. Bağlantıdaki bilinmeyen id'ler yok sayılır.
+- **Kavram haritası** (#/harita): Kavram ve kuramcı verisinden üretilen SVG ağ. Seçilen düğüm merkezde, bağlantıları çevresinde durur. Dokunulan düğüm haritayı kendi çevresine taşır. Paket haritası kuramcıları iç halkada, kavramları dış halkada gösterir. Düğümler klavyeyle gezilebilen bağlantılardır, ekran okuyucular için liste görünümü de vardır.
+- Yeni paket eklemek için `app/data/paketler.js` dosyasına mevcut kuramcı ve kavram id'leriyle bir kayıt yazmak yeterlidir.
+- Service worker sürümü `sosyoloji-v13`.
 
 ## Diğer geliştirme fikirleri
 
 - Kavram sayfalarına "Karşılaştır" bölümü (örneğin anomi ile yabancılaşma)
 - Kuramcılar için zaman çizelgesi görünümü
-- Test sonunda yanlış yapılan konuları gösteren özet
 - Türk sosyoloji tarihi için ayrı bir bölüm
 
 ## Türkü Defteri
