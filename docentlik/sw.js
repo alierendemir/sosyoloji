@@ -1,6 +1,6 @@
 /* Çevrimdışı çalışma için önbellek. Yalnızca "docentlik-" ile başlayan eski önbellekler silinir.
    Önce ağdan güncel dosya istenir, internet yoksa önbellekteki kopya kullanılır. Dosyalar değiştiğinde SURUM değerini artır. */
-var SURUM = "docentlik-v1";
+var SURUM = "docentlik-v2";
 var DOSYALAR = [
   "./",
   "index.html",
@@ -8,6 +8,7 @@ var DOSYALAR = [
   "js/app.js",
   "js/motor.js",
   "js/iceaktar.js",
+  "js/atif.js",
   "gizlilik.html",
   "manifest.webmanifest",
   "icons/icon-192.png",

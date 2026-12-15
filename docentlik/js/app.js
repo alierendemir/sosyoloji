@@ -1,8 +1,9 @@
 /* Doçentlik Defteri arayüzü. Veriler yalnızca bu cihazdaki localStorage içinde tutulur. */
 import { hesapla, bentBul, eksikAlanlar, donemTahmin, SECENEKLER, bicim, yayinMi, OZEL_ILETISIM_ALANLARI } from "./motor.js";
 import * as ia from "./iceaktar.js";
+import * as at from "./atif.js";
 
-const SURUM = "1.0.0";
+const SURUM = "1.1.0";
 const ANAHTAR = "docentlik-defteri";
 const sayfa = document.getElementById("sayfa");
 
@@ -61,6 +62,7 @@ function kaydet() {
 }
 
 let adaylar = [];        /* içe aktarma ön izlemesi */
+let adayTuru = "eser";   /* eser ya da atif */
 let suzgec = "hepsi";    /* eserler sayfası */
 let taslak = null;       /* ekleme/düzenleme formu */
 let kurulumOlayi = null;
@@ -112,9 +114,20 @@ function puanMetni(k) {
 }
 function kayitBasligi(k) {
   if (k.baslik) return k.baslik;
+  if (k.atifYapan && k.atifYapan.trdizinId) return "TR Dizin yayını (no. " + k.atifYapan.trdizinId + ")";
   const liste = SECENEKLER[k.tur];
   return secenekAdi(liste, k.alt) || TUR_ADLARI[k.tur] || "Kayıt";
 }
+
+function atifAlanAdi(k) {
+  if (!k || k.tur !== "atif" || !k.atifYapan) return "";
+  const e = veri.kayitlar.filter(function (x) { return x.id === k.atifYapilanId; })[0];
+  return (e && e.baslik) || k.atifYapilanBaslik || "";
+}
+function kendiEserlerim() {
+  return veri.kayitlar.filter(function (x) { return yayinMi(x); }).slice().sort(function (a, b) { return String(a.baslik).localeCompare(String(b.baslik), "tr"); });
+}
+const BELGE_TURLERI = [["makale", "Dergi makalesi"], ["kitap", "Kitap"], ["bolum", "Kitap bölümü"], ["bildiri", "Bildiri"], ["tez", "Tez (puanlanmaz)"], ["diger", "Diğer"]];
 
 /* ---------- Yönlendirme ---------- */
 
@@ -254,8 +267,9 @@ function eserlerSayfasi() {
     if (k.donem === "sonra") rozetler += '<span class="rozet basari">Doktora sonrası</span>';
     else if (k.donem === "once") rozetler += '<span class="rozet">Doktora öncesi</span>';
     if (k.tezden) rozetler += '<span class="rozet">Tezden</span>';
+    if (k.ozAtif) rozetler += '<span class="rozet hata">Öz-atıf</span>';
     if (disaridaId[k.id] && !bekliyor && !eksik.length) rozetler += '<span class="rozet hata">Sayılmıyor</span>';
-    const alt = [TUR_ADLARI[k.tur], k.kaynak || k.kitapAdi, k.yil, yayinMi(k) && k.yazarSayisi ? k.yazarSayisi + " yazar" : ""].filter(Boolean).join(" · ");
+    const alt = [TUR_ADLARI[k.tur], k.kaynak || k.kitapAdi, k.yil, yayinMi(k) && k.yazarSayisi ? k.yazarSayisi + " yazar" : "", atifAlanAdi(k) ? "atıf alan: " + atifAlanAdi(k) : ""].filter(Boolean).join(" · ");
     h += '<a class="kart eser" href="#/duzenle/' + esc(k.id) + '"><div class="eser-ust"><span class="eser-baslik">' + esc(kayitBasligi(k)) + '</span><span class="eser-puan">' +
       (bekliyor || eksik.length ? "?" : esc(puanMetni(k))) + "</span></div>" +
       '<div class="eser-alt">' + esc(alt) + "</div>" +
@@ -290,7 +304,8 @@ function formSayfasi() {
   const yayin = yayinMi(k);
   const duzenleme = !k.yeni;
   let h = "<h1>" + (k.onay === false ? "İçe aktarılan eseri onayla" : duzenleme ? "Kaydı düzenle" : "Yeni kayıt") + "</h1>";
-  if (k.onay === false) h += '<div class="kart" style="background:var(--uyari-acik);color:var(--uyari)">Bu kayıt ' + esc(k.kaynakSistem || "içe aktarma") + " yoluyla geldi. Dizin, Q değeri, yazar sayısı, doktora öncesi/sonrası ve tezden üretilip üretilmediği kaynaklardan güvenilir gelmez. Lütfen her birini kontrol edip onaylayın." + (k.yazarKesik ? " Yazar listesi kaynakta kısaltılmış, yazar sayısını eserden doğrulayın." : "") + "</div>";
+  if (k.onay === false && k.tur === "atif") h += '<div class="kart" style="background:var(--uyari-acik);color:var(--uyari)">Bu atıf ' + esc(k.kaynakSistem || "içe aktarma") + " yoluyla geldi. Atıf yapan yayının dizinini (SSCI/Scopus, BKCI, TR Dizin ya da diğer), öz-atıf olup olmadığını ve doktora öncesi/sonrası bilgisini kontrol edip onaylayın.</div>";
+  else if (k.onay === false) h += '<div class="kart" style="background:var(--uyari-acik);color:var(--uyari)">Bu kayıt ' + esc(k.kaynakSistem || "içe aktarma") + " yoluyla geldi. Dizin, Q değeri, yazar sayısı, doktora öncesi/sonrası ve tezden üretilip üretilmediği kaynaklardan güvenilir gelmez. Lütfen her birini kontrol edip onaylayın." + (k.yazarKesik ? " Yazar listesi kaynakta kısaltılmış, yazar sayısını eserden doğrulayın." : "") + "</div>";
   h += '<form class="kart" id="form" novalidate>';
   h += '<label for="f-tur">Kayıt türü</label><select id="f-tur" name="tur">' + Object.keys(TUR_ADLARI).map(function (t) {
     return '<option value="' + t + '"' + (k.tur === t ? " selected" : "") + ">" + TUR_ADLARI[t] + "</option>";
@@ -325,11 +340,14 @@ function formSayfasi() {
     h += '<label for="f-alt">Bent</label><select id="f-alt" name="alt"><option value="">Seçin</option>' + (SECENEKLER[k.tur] || []).map(function (x) {
       return '<option value="' + x[0] + '"' + (k.alt === x[0] ? " selected" : "") + ">" + esc(x[0].charAt(0).toUpperCase() + ") " + x[1]) + "</option>";
     }).join("") + "</select>";
-    if (k.tur === "atif") h += alan("adet", "Atıf sayısı", k.adet, "number", "Öz-atıf ve aynı yayında yinelenen atıf sayılmaz", ' min="1" inputmode="numeric"');
+    if (k.tur === "atif" && k.atifYapan) h += atifAlanlari(k);
+    else if (k.tur === "atif") h += alan("adet", "Atıf sayısı", k.adet, "number", "Öz-atıf ve aynı yayında yinelenen atıf sayılmaz. Atıfları tek tek girmek için İçe aktar sayfasındaki Atıflar bölümünü kullanın.", ' min="1" inputmode="numeric"');
     if (k.tur === "danismanlik") h += '<label class="onay-kutu"><input type="checkbox" name="esDanisman"' + (k.esDanisman ? " checked" : "") + "> İkinci ya da eş danışmanım (yarı puan)</label>";
     if (k.tur === "patent") h += alan("kisiSayisi", "Patentteki kişi sayısı", k.kisiSayisi, "number", "Puan kişi sayısına bölünür", ' min="1" inputmode="numeric"');
-    h += alan("baslik", "Açıklama", k.baslik, "text", "isteğe bağlı, ör. proje ya da öğrencinin adı");
-    h += alan("yil", "Yıl", k.yil, "number", "isteğe bağlı", ' inputmode="numeric"');
+    if (!(k.tur === "atif" && k.atifYapan)) {
+      h += alan("baslik", "Açıklama", k.baslik, "text", "isteğe bağlı, ör. proje ya da öğrencinin adı");
+      h += alan("yil", "Yıl", k.yil, "number", "isteğe bağlı", ' inputmode="numeric"');
+    }
   }
 
   const tahmin = donemTahmin(k.yil, veri.profil.doktoraYili);
@@ -344,7 +362,7 @@ function formSayfasi() {
   sayfa.innerHTML = h;
 
   const form = document.getElementById("form");
-  const yapisal = ["tur", "dizin", "makaleTuru", "tezden"];
+  const yapisal = ["tur", "dizin", "makaleTuru", "tezden", "belgeTuru", "ozAtif"];
   form.addEventListener("input", function (e) { formuOku(form); if (yapisal.indexOf(e.target.name) === -1) onizle(); });
   form.addEventListener("change", function (e) {
     formuOku(form);
@@ -375,6 +393,47 @@ function formuOku(form) {
   if (form.querySelector('input[name="tezden"]')) k.tezden = tez ? tez.value === "true" : null;
   ["yazarSayisi", "maddeSayisi", "adet", "kisiSayisi"].forEach(function (a) { if (form.elements[a]) k[a] = sayi(a); });
   ["dersKitabi", "esDanisman"].forEach(function (a) { if (form.elements[a]) k[a] = form.elements[a].checked; });
+  if (k.atifYapan) {
+    const y = k.atifYapan;
+    y.baslik = k.baslik || ""; y.kaynak = k.kaynak || ""; y.yil = k.yil || ""; y.doi = k.doi || "";
+    if (form.elements.belgeTuru) y.belgeTuru = al("belgeTuru");
+    if (form.elements.atifYapilanId) {
+      k.atifYapilanId = al("atifYapilanId");
+      if (k.atifYapilanId) { const e = veri.kayitlar.filter(function (x) { return x.id === k.atifYapilanId; })[0]; if (e) k.atifYapilanBaslik = e.baslik || ""; }
+    }
+    if (form.elements.ozAtif) {
+      const once = !!k.ozAtif;
+      k.ozAtif = form.elements.ozAtif.checked;
+      if (k.ozAtif !== once) k.ozAtifNeden = k.ozAtif ? "kullanici" : "";
+    }
+    k.dergiyeUygula = !!(form.elements.dergiyeUygula && form.elements.dergiyeUygula.checked);
+  }
+}
+
+function atifAlanlari(k) {
+  const y = k.atifYapan;
+  let h = '<h2 style="margin-bottom:.2rem">Atıf yapan yayın</h2>';
+  h += alan("baslik", "Başlık", k.baslik);
+  h += alan("kaynak", "Dergi ya da kitap", k.kaynak, "text", y.issn ? "ISSN " + y.issn : "");
+  h += alan("yil", "Yıl", k.yil, "number", "Doktora öncesi/sonrası atıf yapan yayının tarihine göre belirlenir", ' inputmode="numeric"');
+  h += alan("doi", "DOI", k.doi, "text", "isteğe bağlı");
+  if (y.yazarlar) h += '<p class="soluk" style="font-size:.85rem;margin:.3rem 0 0">Yazarlar: ' + esc(y.yazarlar) + "</p>";
+  if (y.trdizinId) h += '<p style="font-size:.85rem;margin:.3rem 0 0"><a href="' + esc(at.trdizinSayfaAdresi(y.trdizinId)) + '" target="_blank" rel="noopener">TR Dizin\'de aç</a></p>';
+  h += '<label for="f-belgeTuru">Yayın türü</label><select id="f-belgeTuru" name="belgeTuru">' + BELGE_TURLERI.map(function (x) {
+    return '<option value="' + x[0] + '"' + ((y.belgeTuru || "makale") === x[0] ? " selected" : "") + ">" + esc(x[1]) + "</option>";
+  }).join("") + "</select>";
+  const bagli = veri.kayitlar.some(function (x) { return x.id === k.atifYapilanId; });
+  h += '<label for="f-atifYapilanId">Atıf alan eseriniz</label><select id="f-atifYapilanId" name="atifYapilanId"><option value="">' + esc(!bagli && k.atifYapilanBaslik ? k.atifYapilanBaslik + " (defterde yok)" : "Seçin") + "</option>" +
+    kendiEserlerim().map(function (e) { return '<option value="' + esc(e.id) + '"' + (e.id === k.atifYapilanId ? " selected" : "") + ">" + esc(e.baslik || "Adsız eser") + "</option>"; }).join("") + "</select>";
+  h += '<label class="onay-kutu" style="margin-top:.8rem"><input type="checkbox" name="ozAtif"' + (k.ozAtif ? " checked" : "") + "> Öz-atıf: yayının yazarlarından biri benim (puanlanmaz)</label>";
+  if (k.ozAtif && k.ozAtifNeden === "ad") h += '<p class="soluk" style="font-size:.85rem;margin:.2rem 0 0">Yazarlardan birinin adı sizinkine benzediği için öz-atıf sayıldı. Aynı soyadlı başka biriyse işareti kaldırın.</p>';
+  if (k.ozAtif && k.ozAtifNeden === "kimlik") h += '<p class="soluk" style="font-size:.85rem;margin:.2rem 0 0">Kaynak, yazarlardan birini sizin yazar kimliğinizle eşleştirdi.</p>';
+  const anahtar = at.dergiAnahtari(y);
+  if (anahtar) {
+    const ayni = veri.kayitlar.filter(function (x) { return x.id !== k.id && x.tur === "atif" && x.onay === false && x.atifYapan && at.dergiAnahtari(x.atifYapan) === anahtar; }).length;
+    h += '<label class="onay-kutu" style="margin-top:.8rem"><input type="checkbox" name="dergiyeUygula"' + (k.dergiyeUygula !== false ? " checked" : "") + "> Bu dergi ya da kitap için seçtiğim bendi hatırla" + (ayni ? " ve onay bekleyen " + ayni + " atıfa daha uygula" : "") + "</label>";
+  }
+  return h;
 }
 
 function onizle() {
@@ -396,6 +455,22 @@ function kaydetTaslak() {
   if (eksik.length) { bildir("Eksik bilgi: " + eksik.join(", ")); return; }
   const kayit = Object.assign({}, k);
   delete kayit.yeni;
+  delete kayit.dergiyeUygula;
+  if (k.tur === "atif" && k.atifYapan && k.dergiyeUygula && k.alt && k.atifYapan.belgeTuru !== "tez") {
+    const anahtar = at.dergiAnahtari(k.atifYapan);
+    if (anahtar) {
+      veri.profil.dergiBentleri = veri.profil.dergiBentleri || {};
+      veri.profil.dergiBentleri[anahtar] = k.alt;
+      let uygulanan = 0;
+      veri.kayitlar.forEach(function (x) {
+        if (x.id === k.id || x.tur !== "atif" || x.onay !== false || !x.atifYapan || at.dergiAnahtari(x.atifYapan) !== anahtar) return;
+        if (x.atifYapan.belgeTuru === "tez") return;
+        x.alt = k.alt;
+        if (!x.ozAtif && !eksikAlanlar(x).length) { x.onay = true; x.guncelleme = bugun(); uygulanan++; }
+      });
+      if (uygulanan) bildir("Aynı kaynaktan gelen " + uygulanan + " atıf da onaylandı.");
+    }
+  }
   kayit.onay = true;
   kayit.guncelleme = bugun();
   const i = veri.kayitlar.findIndex(function (x) { return x.id === kayit.id; });
@@ -423,6 +498,19 @@ function aktarSayfasi() {
     '<div class="dugmeler"><button class="dugme" id="orcid-getir">ORCID\'den getir</button><button class="dugme ikincil" id="openalex-getir">OpenAlex\'ten getir</button></div>' +
     '<p class="soluk" style="font-size:.85rem;margin-top:.6rem">OpenAlex, ORCID kaydınızda olmayan yayınları da bulabilir. Başka kişilere ait kayıtları da bağlayabildiği için listeyi dikkatle seçin.</p></div>';
 
+  h += '<div class="kart" id="atiflar"><h2 style="margin-top:0">Atıflar</h2>' +
+    '<p>Eserlerinize yapılan atıflar tek tek gelir. Öz-atıflar işaretlenir, aynı yayındaki yinelenen atıflar bir kez sayılır. Her atıfın dizinini onaylamanız gerekir.</p>' +
+    '<p class="soluk" style="font-size:.85rem">Yukarıdaki ORCID numarası kullanılır. Önce eserlerinizi deftere eklerseniz atıflar doğru esere bağlanır.</p>' +
+    '<div class="dugmeler"><button class="dugme" id="trdizin-atif">TR Dizin\'den atıfları getir</button><button class="dugme ikincil" id="openalex-atif">OpenAlex\'ten atıfları getir</button></div>' +
+    '<div id="trdizin-yedek"></div>' +
+    '<p class="soluk" style="font-size:.85rem;margin-top:.6rem">TR Dizin\'den gelen atıflar TR Dizin kapsamındaki dergilerden yapıldığı için c bendiyle önerilir. OpenAlex uluslararası yayınları ve kaynakçası Crossref\'e bildirilen DergiPark dergilerini kapsar. Bu atıflar en düşük bent olan d ile gelir. SSCI, Scopus ya da BKCI kapsamındakileri onaylarken yükseltin.</p>' +
+    '<h3>Google Scholar atıfları</h3>' +
+    '<p>Google Scholar atıf listesini dışarıya vermiyor. Listeyi Scholar\'ın kendi dışa aktarma özelliğiyle alabilirsiniz:</p>' +
+    '<ol class="adim"><li>Scholar profilinizde eserin altındaki "Alıntılanma sayısı" bağlantısını açın.</li><li>Listedeki her yayının altındaki yıldıza dokunarak Kitaplığım\'a kaydedin.</li><li>Kitaplığım\'da bu yayınları seçip Dışa aktar menüsünden BibTeX, RefMan ya da CSV dosyasını indirin.</li><li>Atıf alan eserinizi seçip dosyayı yükleyin.</li></ol>' +
+    '<label for="scholar-alan">Atıf alan eseriniz</label><select id="scholar-alan"><option value="">Seçin</option>' +
+    kendiEserlerim().map(function (e) { return '<option value="' + esc(e.id) + '">' + esc(e.baslik || "Adsız eser") + "</option>"; }).join("") + "</select>" +
+    '<label for="dosya-scholar-atif">Alıntılayanlar dosyası <span class="ipucu">.bib, .ris ya da .csv</span></label><input type="file" id="dosya-scholar-atif" accept=".bib,.ris,.csv,.txt,text/plain,text/csv"></div>';
+
   h += '<div class="kart"><h2 style="margin-top:0">DergiPark ve DOI listesi</h2>' +
     '<p>DergiPark profil sayfasında dışa aktarma düğmesi bulunmuyor. Profil sayfanızı kopyalayıp buraya yapıştırmanız yeterli. Metindeki DOI\'ler ayıklanır ve künyeler Crossref\'ten getirilir.</p>' +
     '<ol class="adim"><li>dergipark.org.tr\'de profilinizi açın ve Yayınlar sekmesine geçin.</li><li>Sayfadaki her şeyi seçip kopyalayın.</li><li>Aşağıya yapıştırın. DOI\'si olmayan eserleri elle ekleyin.</li></ol>' +
@@ -430,7 +518,7 @@ function aktarSayfasi() {
     '<div class="dugmeler"><button class="dugme" id="doi-getir">DOI\'leri bul ve getir</button></div></div>';
 
   h += '<div class="kart"><h2 style="margin-top:0">Google Scholar</h2>' +
-    '<p>Google Scholar veri çekmeye izin veren bir hizmet sunmuyor. Profilinizdeki dışa aktarma dosyası eksiksiz çalışır.</p>' +
+    '<p>Google Scholar veri çekmeye izin veren bir hizmet sunmuyor. Profilinizdeki dışa aktarma dosyası eksiksiz çalışır. Kitaplarınız ve kitap bölümleriniz de bu dosyayla gelir, dergi adı olmayan kayıtlar yayınevine bakılarak kitap olarak önerilir.</p>' +
     '<ol class="adim"><li>Google Scholar profilinizi açın.</li><li>Yayın listesinin başındaki kutuyu işaretleyerek bütün yayınları seçin.</li><li>Dışa aktar menüsünden BibTeX, RefMan (RIS) ya da CSV seçin ve dosyayı indirin.</li><li>Dosyayı aşağıdan seçin. BibTeX metnini kopyalayıp yapıştırmak da olur.</li></ol>' +
     '<label for="dosya-scholar">Dosya seçin <span class="ipucu">.bib, .ris ya da .csv</span></label><input type="file" id="dosya-scholar" accept=".bib,.ris,.csv,.txt,text/plain,text/csv">' +
     '<label for="bib-metin">ya da BibTeX/RIS metnini yapıştırın</label><textarea id="bib-metin" style="min-height:80px"></textarea>' +
@@ -486,6 +574,26 @@ function aktarSayfasi() {
       return ia.doilerdenEserler(dois, null, function (b, t) { ilerle("Crossref'ten künyeler getiriliyor", b, t); });
     });
   };
+  document.getElementById("trdizin-atif").onclick = function () { const id = orcidAl(); if (id) trdizinAtiflariniGetir(id); };
+  document.getElementById("openalex-atif").onclick = function () {
+    const id = orcidAl(); if (!id) return;
+    atifCalistir("OpenAlex'te atıflar aranıyor", async function (ilerle) {
+      const r = await at.openalexAtifGetir(id, null, function (b, t) { ilerle("Atıf yapan yayınlar aranıyor", b, t); });
+      return at.openalexAtiflari(r.yapanlar, r.kendi, id, veri.kayitlar, veri.profil);
+    });
+  };
+  document.getElementById("dosya-scholar-atif").onchange = async function (e) {
+    const f = e.target.files[0]; e.target.value = "";
+    if (!f) return;
+    const alanId = document.getElementById("scholar-alan").value;
+    const alanKayit = veri.kayitlar.filter(function (x) { return x.id === alanId; })[0];
+    if (!alanKayit) { bildir("Önce atıf alan eserinizi seçin."); return; }
+    try {
+      const liste = at.scholarAtiflari(await dosyaOku(f, false), f.name, alanKayit, veri.profil);
+      if (!liste.length) { bildir("Dosyadan atıf okunamadı."); return; }
+      atifAdaylariGoster(liste);
+    } catch (hata) { bildir("Dosya okunamadı: " + (hata.message || hata)); }
+  };
   document.getElementById("dosya-scholar").onchange = function (e) { const f = e.target.files[0]; if (f) dosyadanAktar(f); e.target.value = ""; };
   document.getElementById("dosya-tablo").onchange = function (e) { const f = e.target.files[0]; if (f) dosyadanAktar(f); e.target.value = ""; };
   document.getElementById("bib-oku").onclick = function () { metindenAktar(document.getElementById("bib-metin").value, "Yapıştırılan metin"); };
@@ -513,6 +621,60 @@ async function calistir(metin, is) {
     document.getElementById("adaylar").innerHTML = '<div class="kart" style="background:var(--hata-acik);color:var(--hata)">Veri alınamadı: ' + esc(hata.message || hata) +
       ". İnternet bağlantınızı kontrol edin. Sorun sürerse kaynaktan dışa aktardığınız dosyayı kullanabilirsiniz.</div>";
   }
+}
+
+async function atifCalistir(metin, is) {
+  ilerlemeCiz(metin, 0, 0);
+  try {
+    atifAdaylariGoster(await is(function (m, b, t) { ilerlemeCiz(m, b, t); }));
+    return true;
+  } catch (hata) {
+    document.getElementById("adaylar").innerHTML = '<div class="kart" style="background:var(--hata-acik);color:var(--hata)">Atıflar alınamadı: ' + esc(hata.message || hata) + ". İnternet bağlantınızı kontrol edin.</div>";
+    return false;
+  }
+}
+
+async function trdizinAtiflariniIsle(yayinlar, orcid, ilerle) {
+  const liste = at.trdizinAtiflari(yayinlar, orcid, veri.kayitlar, veri.profil);
+  if (liste.length) {
+    const r = await at.trdizinTamamla(liste, null, function (b, t) { ilerle("Atıf yapan yayınların künyeleri getiriliyor", b, t); });
+    if (r.hata) bildir(r.hata + " atıfın künyesi getirilemedi. TR Dizin yayın numarasıyla eklendi.");
+  }
+  return liste;
+}
+
+function trdizinAtiflariniGetir(orcid) {
+  atifCalistir("TR Dizin'de yayınlarınız aranıyor", async function (ilerle) {
+    let yayinlar;
+    try { yayinlar = await at.trdizinGetir(orcid); }
+    catch (hata) { trdizinYedekGoster(orcid); throw new Error("TR Dizin bu tarayıcıdan doğrudan yanıt vermedi. Aşağıdaki yolla devam edebilirsiniz"); }
+    if (!yayinlar.length) throw new Error("TR Dizin'de bu ORCID numarasıyla yayın bulunamadı");
+    return trdizinAtiflariniIsle(yayinlar, orcid, ilerle);
+  });
+}
+
+/* TR Dizin tarayıcıdan gelen isteği geri çevirirse veri sayfası yeni sekmede açılır, kullanıcı metni kopyalayıp yapıştırır */
+function trdizinYedekGoster(orcid) {
+  const yer = document.getElementById("trdizin-yedek");
+  if (!yer) return;
+  yer.innerHTML = '<ol class="adim"><li><a href="' + esc(at.trdizinYayinlarAdresi(orcid, 1)) + '" target="_blank" rel="noopener">TR Dizin verisini yeni sekmede açın</a>.</li><li>Açılan sayfadaki metnin tamamını seçip kopyalayın.</li><li>Buraya yapıştırıp düğmeye basın.</li></ol>' +
+    '<textarea id="trdizin-json" placeholder="TR Dizin sayfasındaki metin"></textarea>' +
+    '<div class="dugmeler"><button class="dugme ikincil" id="trdizin-json-oku">Yapıştırılan veriden atıfları çıkar</button></div>';
+  document.getElementById("trdizin-json-oku").onclick = function () {
+    let json;
+    try { json = JSON.parse(document.getElementById("trdizin-json").value); }
+    catch (e) { bildir("Metin okunamadı. Sayfanın tamamını kopyaladığınızdan emin olun."); return; }
+    const yayinlar = at.trdizinYayinlari(json);
+    if (!yayinlar.length) { bildir("Metinde yayın bulunamadı."); return; }
+    atifCalistir("Atıflar çıkarılıyor", function (ilerle) { return trdizinAtiflariniIsle(yayinlar, orcid, ilerle); }).then(function (tamam) { if (tamam) yer.innerHTML = ""; });
+  };
+}
+
+function atifAdaylariGoster(liste) {
+  const yeni = at.yeniAtiflar(liste, veri.kayitlar.filter(function (k) { return k.tur === "atif"; }));
+  adayTuru = "atif";
+  adaylar = yeni.map(function (k) { return { kayit: k, secili: true }; });
+  adaylariCiz(liste.length - yeni.length);
 }
 
 function metindenAktar(metin, kaynak) {
@@ -577,6 +739,7 @@ async function ekranGoruntusuOku(dosya) {
 
 function adaylariGoster(liste) {
   const yeni = ia.yenileriAyikla(liste.map(function (x) { return ia.yeniKayit(x, veri.profil); }), veri.kayitlar);
+  adayTuru = "eser";
   adaylar = yeni.map(function (k) { return { kayit: k, secili: true }; });
   const atlanan = liste.length - yeni.length;
   adaylariCiz(atlanan);
@@ -586,16 +749,24 @@ function adaylariCiz(atlanan) {
   const el = document.getElementById("adaylar");
   if (!el) return;
   if (!adaylar.length) {
-    el.innerHTML = atlanan ? '<div class="kart">Gelen ' + atlanan + " eserin hepsi defterde zaten var.</div>" : "";
+    const ne = adayTuru === "atif" ? "atıfın" : "eserin";
+    el.innerHTML = atlanan ? '<div class="kart">Gelen ' + atlanan + " " + ne + " hepsi defterde zaten var.</div>" : (adayTuru === "atif" && atlanan === 0 ? '<div class="kart">Atıf bulunamadı.</div>' : "");
     return;
   }
-  let h = '<div class="kart"><h2 style="margin-top:0">' + adaylar.length + " eser bulundu</h2>";
-  if (atlanan) h += '<p class="soluk">' + atlanan + " eser defterde zaten olduğu için listelenmedi.</p>";
+  const birim = adayTuru === "atif" ? "atıf" : "eser";
+  let h = '<div class="kart"><h2 style="margin-top:0">' + adaylar.length + " " + birim + " bulundu</h2>";
+  if (atlanan) h += '<p class="soluk">' + atlanan + " " + birim + " defterde zaten olduğu için listelenmedi.</p>";
+  if (adayTuru === "atif") {
+    const oz = adaylar.filter(function (a) { return a.kayit.ozAtif; }).length;
+    if (oz) h += '<p class="soluk">' + oz + " atıf öz-atıf olarak işaretlendi ve puanlanmayacak. Onaylarken kontrol edebilirsiniz.</p>";
+  }
   h += '<label class="onay-kutu"><input type="checkbox" id="hepsini-sec" checked> Hepsini seç</label>';
   adaylar.forEach(function (a, i) {
     const k = a.kayit;
-    const alt = [TUR_ADLARI[k.tur], k.kaynak || k.kitapAdi, k.yil, k.yazarSayisi ? k.yazarSayisi + " yazar" : "yazar sayısı yok", k.kaynakSistem].filter(Boolean).join(" · ");
-    h += '<label class="aday"><input type="checkbox" data-i="' + i + '"' + (a.secili ? " checked" : "") + "><span><strong>" + esc(k.baslik) + '</strong><span class="eser-alt" style="display:block">' + esc(alt) + "</span></span></label>";
+    const alt = k.tur === "atif"
+      ? [k.kaynak, k.yil, atifAlanAdi(k) ? "atıf alan: " + atifAlanAdi(k) : "", k.ozAtif ? "öz-atıf" : "", k.atifYapan.belgeTuru === "tez" ? "tez" : "", k.kaynakSistem].filter(Boolean).join(" · ")
+      : [TUR_ADLARI[k.tur], k.kaynak || k.kitapAdi, k.yil, k.yazarSayisi ? k.yazarSayisi + " yazar" : "yazar sayısı yok", k.kaynakSistem].filter(Boolean).join(" · ");
+    h += '<label class="aday"><input type="checkbox" data-i="' + i + '"' + (a.secili ? " checked" : "") + "><span><strong>" + esc(kayitBasligi(k)) + '</strong><span class="eser-alt" style="display:block">' + esc(alt) + "</span></span></label>";
   });
   h += '<div class="dugmeler"><button class="dugme" id="adaylari-ekle">Seçilenleri deftere ekle</button><button class="dugme ikincil" id="adaylari-at">Vazgeç</button></div></div>';
   el.innerHTML = h;
@@ -604,15 +775,16 @@ function adaylariCiz(atlanan) {
     adaylar.forEach(function (a) { a.secili = e.target.checked; });
     el.querySelectorAll("input[data-i]").forEach(function (c) { c.checked = e.target.checked; });
   };
-  document.getElementById("adaylari-at").onclick = function () { adaylar = []; adaylariCiz(); };
+  document.getElementById("adaylari-at").onclick = function () { adaylar = []; adayTuru = "eser"; adaylariCiz(); };
   document.getElementById("adaylari-ekle").onclick = function () {
     const secilen = adaylar.filter(function (a) { return a.secili; }).map(function (a) { return a.kayit; });
-    if (!secilen.length) { bildir("Hiç eser seçilmedi."); return; }
+    if (!secilen.length) { bildir("Hiçbir kayıt seçilmedi."); return; }
     veri.kayitlar = veri.kayitlar.concat(secilen);
     kaydet();
     adaylar = [];
     suzgec = "bekleyen";
-    bildir(secilen.length + " eser eklendi. Onayladıkça puana katılacak.");
+    bildir(secilen.length + (adayTuru === "atif" ? " atıf" : " eser") + " eklendi. Onayladıkça puana katılacak.");
+    adayTuru = "eser";
     location.hash = "#/eserler";
   };
 }
@@ -622,7 +794,7 @@ function adaylariCiz(atlanan) {
 function profilSayfasi() {
   const p = veri.profil;
   let h = "<h1>Profil</h1><form class=\"kart\" id=\"profil\">";
-  h += alan("ad", "Ad soyad", p.ad, "text", "isteğe bağlı, yazdırılan özette görünür");
+  h += alan("ad", "Ad soyad", p.ad, "text", "Yazdırılan özette görünür. Scholar'dan gelen atıflarda öz-atıfı bulmak için de kullanılır.");
   h += alan("doktoraYili", "Doktora unvanını aldığınız yıl", p.doktoraYili, "number", "", ' inputmode="numeric" min="1950" max="2100"');
   h += '<label for="f-alan">Başvurulan bilim alanı</label><input id="f-alan" name="alan" list="alanlar" value="' + esc(p.alan) + '">' +
     '<datalist id="alanlar">' + ["Sosyoloji"].concat(OZEL_ILETISIM_ALANLARI).map(function (a) { return '<option value="' + esc(a) + '">'; }).join("") + "</datalist>";
@@ -700,9 +872,10 @@ function hakkindaSayfasi() {
   h += '<div class="kart"><p><strong>Doçentlik Defteri</strong>, Sosyal, Beşeri ve İdari Bilimler temel alanında doçentliğe başvuracak araştırmacılar için hazırlanmış bir puan defteridir. Hesaplar ÜAK Doçentlik Başvuru Şartları Tablo 11 metnine dayanır: yazar sayısına eşit bölme, madde tavanları, alt tavanlar, aynı kitaptan ve aynı toplantıdan tek eser kuralı, 100 ve 90 puan koşulları ile maddelerin zorunlulukları.</p>' +
     '<p class="soluk">Hesap bilgilendirme amaçlıdır. Eserlerin bilim alanıyla ilgisi, dizin ve çeyrek bilgileri başvuru sırasında jüri tarafından değerlendirilir. Kriterler değişebileceği için başvuru öncesinde ÜAK\'ın güncel metnini kontrol edin.</p>' +
     '<p class="soluk">Sürüm ' + SURUM + "</p>" +
+    '<div class="dugmeler"><button class="dugme ikincil" id="paylas-hakkinda">Uygulamayı paylaş</button></div>' +
     '<div class="dugmeler" id="kurulum-alani"></div></div>';
 
-  h += '<div class="kart"><h2 style="margin-top:0">Gizlilik</h2><p>Üyelik yoktur. Bütün kayıtlar yalnızca bu cihazda tutulur ve hiçbir sunucuya gönderilmez. İçe aktarma sırasında yalnızca yazdığınız ORCID numarası ya da DOI\'ler ORCID, Crossref ve OpenAlex\'e iletilir. Excel ve ekran görüntüsü dosyaları telefonda okunur.</p><p><a href="gizlilik.html">Gizlilik politikası</a></p></div>';
+  h += '<div class="kart"><h2 style="margin-top:0">Gizlilik</h2><p>Üyelik yoktur. Bütün kayıtlar yalnızca bu cihazda tutulur ve hiçbir sunucuya gönderilmez. İçe aktarma sırasında yalnızca yazdığınız ORCID numarası ya da DOI\'ler ORCID, Crossref, OpenAlex ve TR Dizin\'e iletilir. Excel ve ekran görüntüsü dosyaları telefonda okunur.</p><p><a href="gizlilik.html">Gizlilik politikası</a></p></div>';
 
   h += '<div class="kart"><h2 style="margin-top:0">Geliştiren</h2><p><strong>' + esc(GELISTIRICI.ad) + "</strong></p><div class=\"dugmeler\">" +
     GELISTIRICI.baglantilar.map(function (b) { return '<a class="dugme ikincil kucuk" href="' + esc(b[1]) + '" target="_blank" rel="noopener">' + esc(b[0]) + "</a>"; }).join("") + "</div></div>";
@@ -711,8 +884,32 @@ function hakkindaSayfasi() {
     return '<a class="uygulama" href="' + esc(u.adres) + '" target="_blank" rel="noopener"><span class="yer">' + esc(u.harf) + "</span><span><strong>" + esc(u.ad) + '</strong><span class="eser-alt" style="display:block">' + esc(u.aciklama) + "</span></span></a>";
   }).join("") + "</div>";
   sayfa.innerHTML = h;
+  document.getElementById("paylas-hakkinda").onclick = uygulamayiPaylas;
   kurulumDugmesi();
 }
+
+/* ---------- Paylaşma ---------- */
+
+function uygulamaAdresi() {
+  return location.origin + location.pathname.replace(/index\.html$/, "");
+}
+async function uygulamayiPaylas() {
+  const adres = uygulamaAdresi();
+  const metin = "Doçentlik Defteri: ÜAK Tablo 11'e göre doçentlik puanını hesaplayan, üyelik gerektirmeyen telefon uygulaması.";
+  if (navigator.share) {
+    try { await navigator.share({ title: "Doçentlik Defteri", text: metin, url: adres }); }
+    catch (e) { /* kullanıcı paylaşımı kapattı */ }
+    return;
+  }
+  try {
+    await navigator.clipboard.writeText(metin + " " + adres);
+    bildir("Uygulamanın adresi kopyalandı.");
+  } catch (e) {
+    window.prompt("Adresi kopyalayın:", adres);
+  }
+}
+const paylasUst = document.getElementById("paylas-ust");
+if (paylasUst) paylasUst.onclick = uygulamayiPaylas;
 
 /* ---------- Ana ekrana ekleme ---------- */
 

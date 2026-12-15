@@ -12,6 +12,10 @@
     yazarSayisi, tezden, dersKitabi, maddeSayisi, donem (sonra | once), onay
     kaynak     dergi, kitap ya da toplantı adı      kitapAdi  bölümün yer aldığı kitap
     alt, adet, esDanisman, kisiSayisi  (yayın dışı kayıtlar)
+    atıf kaydı iki biçimde tutulur: toplu (alt + adet) ya da tek atıf (atifYapan dolu, adet 1).
+      atifYapan          { baslik, kaynak, yil, doi, yazarlar }  atıf yapan yayın
+      atifYapilanId      adayın atıf alan eserinin kayıt kimliği  atifYapilanBaslik  kayıt yoksa başlığı
+      ozAtif             true ise aday atıf yapan yayının yazarlarından biridir ve atıf puanlanmaz
 */
 
 export const ESIK = { toplam: 100, doktoraSonrasi: 90 };
@@ -129,6 +133,8 @@ export function donemTahmin(yil, doktoraYili) {
 export function eksikAlanlar(k) {
   const e = [];
   if (!k || !k.tur) return ["tür"];
+  /* Öz-atıf ve tezdeki atıf puanlanmaz. Bent ya da dönem sorulmaz, bentBul nedenini söyler. */
+  if (k.tur === "atif" && (k.ozAtif || (k.atifYapan && k.atifYapan.belgeTuru === "tez"))) return [];
   if (yayinMi(k)) {
     if (!k.dizin) e.push("dizin");
     if (k.tur === "makale") {
@@ -141,7 +147,7 @@ export function eksikAlanlar(k) {
     if (k.tur !== "ansiklopedi" && typeof k.tezden !== "boolean") e.push("tezden üretildi mi");
   } else {
     if (["atif", "danismanlik", "proje", "patent", "odul", "editorluk", "diger"].indexOf(k.tur) !== -1 && !k.alt) e.push("bent");
-    if (k.tur === "atif" && !(k.adet >= 1)) e.push("atıf sayısı");
+    if (k.tur === "atif" && !k.atifYapan && !(k.adet >= 1)) e.push("atıf sayısı");
     if (k.tur === "patent" && !(k.kisiSayisi >= 1)) e.push("kişi sayısı");
   }
   if (k.donem !== "sonra" && k.donem !== "once") e.push("doktora öncesi/sonrası");
@@ -197,8 +203,10 @@ export function bentBul(k) {
       if (k.tezden) return k.dizin === "cpci" ? bol(3, "ı", 3, yazar) : bol(3, "i", 2, yazar);
       return k.dizin === "cpci" ? bol(8, "a", 5, yazar) : bol(8, "b", 3, yazar);
     case "atif":
+      if (k.ozAtif) return bos("Adayın kendi eserlerine yaptığı atıf değerlendirmeye alınmaz.");
+      if (k.atifYapan && k.atifYapan.belgeTuru === "tez") return bos("Tezde yapılan atıf, Tablo 11'de sayılan kitap ya da dergi atıfları arasında yer almaz.");
       if (!ATIF_PUAN[k.alt]) return bos("Atıf bendi seçilmedi.");
-      return bol(5, k.alt, ATIF_PUAN[k.alt] * (k.adet || 0), 1);
+      return bol(5, k.alt, ATIF_PUAN[k.alt] * (k.atifYapan ? 1 : (k.adet || 0)), 1);
     case "danismanlik": {
       const p = k.alt === "doktora" ? 5 : k.alt === "yl" ? 3 : 0;
       if (!p) return bos("Danışmanlık türü seçilmedi.");
@@ -259,6 +267,30 @@ function tekillestir(kalemler, bentler, anahtarAlan, gerekce) {
     g.slice(1).forEach(function (k) { dis.push(k); });
   });
   dis.forEach(function (k) { k.disarida = gerekce; });
+  return kalemler.filter(function (k) { return !k.disarida; });
+}
+
+/* Bir eserin aynı yayında aldığı birden fazla atıf tek sayılır. Anahtar: atıf alan eser + atıf yapan yayın. */
+export function atifAnahtari(k) {
+  if (!k || !k.atifYapan) return "";
+  const alan = k.atifYapilanId || sadelestir(k.atifYapilanBaslik);
+  const y = k.atifYapan;
+  const yapan = y.doi ? "doi:" + String(y.doi).toLowerCase() : sadelestir(y.baslik) || (y.trdizinId ? "tr:" + y.trdizinId : "");
+  if (!alan || !yapan) return "";
+  return alan + "|" + yapan;
+}
+function atiflariTekillestir(kalemler) {
+  const gorulen = {};
+  const sirali = kalemler.slice().sort(function (x, y) {
+    if (y.puan !== x.puan) return y.puan - x.puan;
+    return (y.donem === "sonra" ? 1 : 0) - (x.donem === "sonra" ? 1 : 0);
+  });
+  sirali.forEach(function (k) {
+    const a = atifAnahtari(k.kayit);
+    if (!a) return;
+    if (gorulen[a]) k.disarida = "Adayın bir eserine aynı yayında yapılan birden fazla atıf tek atıf sayılır.";
+    else gorulen[a] = true;
+  });
   return kalemler.filter(function (k) { return !k.disarida; });
 }
 
@@ -336,6 +368,7 @@ export function hesapla(veri) {
       ks = tekillestir(ks, ["b", "d"], "kitapAdi", "Aynı kitaptaki bölümlerden yalnızca biri puanlanır.");
       altBentler = ["c", "d"]; altTavan = 5;
     }
+    if (m.no === 5) ks = atiflariTekillestir(ks);
     if (m.no === 8) ks = tekillestir(ks, ["a", "b"], "kaynak", "Aynı bilimsel toplantıda sunulan en fazla bir çalışma puanlanır.");
     if (m.no === 3) { altBentler = ["g", "h"]; altTavan = 5; }
 

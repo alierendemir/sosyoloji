@@ -233,8 +233,10 @@ export function bibtexOku(metin) {
     const tur = turTahmin(tip);
     kayitlar.push({
       tur: tur,
+      tip: tip,
+      yayinevi: alanlar.publisher || "",
       baslik: alanlar.title || "",
-      kaynak: alanlar.journal || alanlar.booktitle && tur !== "bolum" && alanlar.booktitle || "",
+      kaynak: alanlar.journal || alanlar.booktitle && tur !== "bolum" && alanlar.booktitle || tur === "kitap" && alanlar.publisher || alanlar.school || "",
       kitapAdi: tur === "bolum" ? (alanlar.booktitle || "") : "",
       yil: (alanlar.year || "").slice(0, 4),
       doi: alanlar.doi ? doiSade(alanlar.doi) : "",
@@ -265,14 +267,17 @@ export function risOku(metin) {
     else if (et === "T2" || et === "BT") g.ikinci = g.ikinci || d;
     else if ((et === "PY" || et === "Y1" || et === "DA") && !g.yil) g.yil = (d.match(/\d{4}/) || [""])[0];
     else if (et === "DO") g.doi = d;
+    else if (et === "PB") g.yayinevi = g.yayinevi || d;
   });
   if (g) kayitlar.push(g);
   return kayitlar.map(function (r) {
     const tur = turTahmin({ JOUR: "article", BOOK: "book", CHAP: "chapter", CONF: "conference", CPAPER: "conference" }[r.tip] || r.tip);
     return {
       tur: tur,
+      tip: r.tip,
+      yayinevi: r.yayinevi || "",
       baslik: r.baslik || "",
-      kaynak: tur === "bolum" ? "" : (r.kaynak || r.ikinci || ""),
+      kaynak: tur === "bolum" ? "" : (r.kaynak || r.ikinci || (tur === "kitap" ? r.yayinevi : "") || ""),
       kitapAdi: tur === "bolum" ? (r.ikinci || r.kaynak || "") : "",
       yil: r.yil || "",
       doi: r.doi ? doiSade(r.doi) : "",
@@ -325,7 +330,10 @@ const SUTUN = {
   makaleTuru: ["makale_turu", "makale türü"],
   tezden: ["tezden", "tezden üretildi"],
   donem: ["donem", "dönem", "doktora sonrası"],
-  doi: ["doi"]
+  doi: ["doi"],
+  yayinevi: ["publisher", "yayınevi", "yayinevi"],
+  cilt: ["volume", "cilt"],
+  sayi: ["number", "issue", "sayı", "sayi"]
 };
 
 function sutunBul(baslik) {
@@ -353,6 +361,23 @@ function evetMi(d) {
   return null;
 }
 
+/*
+  Google Scholar'ın CSV dosyasında tür sütunu yoktur. Kitap, bölüm ve tez ayırt edilmeye çalışılır:
+  dergi adı boşsa ya da yayınevi adına benziyorsa ve cilt/sayı yoksa kitap, yayınevi ile birlikte bir kitap adı varsa bölüm.
+*/
+const YAYINEVI_IZI = /yay[ıi]n(lar|evi)|kitabevi|press|publish|books|verlag|[ée]dition|matbaa/i;
+const TEZ_IZI = /\btez(i)?\b|thesis|dissertation|lisans[üu]st[üu]|y[üu]ksek lisans|doktora tezi/i;
+export function scholarTuru(o) {
+  const kaynak = String(o.kaynak || ""), yayinevi = String(o.yayinevi || "");
+  if (TEZ_IZI.test(kaynak)) return "tez";
+  const ciltYok = !String(o.cilt || "").trim() && !String(o.sayi || "").trim();
+  if (!ciltYok) return "";
+  if (!kaynak && yayinevi) return "kitap";
+  if (kaynak && YAYINEVI_IZI.test(kaynak) && (!yayinevi || sadelestir(kaynak) === sadelestir(yayinevi))) return "kitap";
+  if (kaynak && yayinevi && /^(in:?\s|içinde)/i.test(kaynak)) return "bolum";
+  return "";
+}
+
 export function tablodanKayitlar(satirlar, kaynakSistem) {
   if (!satirlar || satirlar.length < 2) return [];
   const basliklar = satirlar[0].map(sutunBul);
@@ -360,8 +385,9 @@ export function tablodanKayitlar(satirlar, kaynakSistem) {
   return satirlar.slice(1).map(function (s) {
     const o = { kaynakSistem: kaynakSistem || "Tablo" };
     basliklar.forEach(function (alan, i) { if (alan) o[alan] = String(s[i] == null ? "" : s[i]).trim(); });
+    const tahmin = o.tur ? "" : scholarTuru(o);
     const sonuc = {
-      tur: TUR_ADI[sadelestir(o.tur)] || (o.tur ? turTahmin(o.tur) : "makale"),
+      tur: TUR_ADI[sadelestir(o.tur)] || (o.tur ? turTahmin(o.tur) : tahmin === "tez" ? "makale" : tahmin || "makale"),
       baslik: o.baslik || "",
       kaynak: o.kaynak || "",
       kitapAdi: o.kitapAdi || "",
@@ -372,6 +398,10 @@ export function tablodanKayitlar(satirlar, kaynakSistem) {
       yazarKesik: /\.\.\.|…/.test(o.yazarlar || ""),
       kaynakSistem: o.kaynakSistem
     };
+    if (tahmin === "tez") sonuc.tip = "thesis";
+    if (o.yayinevi) sonuc.yayinevi = o.yayinevi;
+    if (sonuc.tur === "kitap" && !sonuc.kaynak) sonuc.kaynak = o.yayinevi || "";
+    if (tahmin === "bolum") { sonuc.kitapAdi = sonuc.kitapAdi || sonuc.kaynak; sonuc.kaynak = ""; }
     if (o.dizin) sonuc.dizin = DIZIN_ADI[sadelestir(o.dizin)] || DIZIN_ADI[String(o.dizin).toLowerCase()] || "";
     if (o.q && /^q?[1-4]$/i.test(o.q.trim())) sonuc.q = "Q" + o.q.trim().slice(-1);
     if (o.makaleTuru) sonuc.makaleTuru = /not|mektup|kritik|özet|ozet/i.test(o.makaleTuru) ? "not" : "ozgun";
