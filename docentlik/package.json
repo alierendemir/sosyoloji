@@ -1,0 +1,9 @@
+{
+  "name": "docentlik-defteri",
+  "private": true,
+  "type": "module",
+  "description": "Sosyal, Beşeri ve İdari Bilimler için doçentlik puanı hesaplayan, üyeliksiz ve çevrimdışı çalışan telefon uygulaması",
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  }
+}
