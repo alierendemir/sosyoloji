@@ -1,6 +1,7 @@
-/* Çevrimdışı çalışma için önbellek. Yalnızca "docentlik-" ile başlayan eski önbellekler silinir.
+/* Çevrimdışı çalışma için önbellek. Bu dosya yalnızca dosya önbelleğiyle ilgilenir, kullanıcının localStorage içindeki kayıtlarına hiç dokunmaz.
+   Yalnızca "docentlik-" ile başlayan eski önbellekler silinir.
    Önce ağdan güncel dosya istenir, internet yoksa önbellekteki kopya kullanılır. Dosyalar değiştiğinde SURUM değerini artır. */
-var SURUM = "docentlik-v2";
+var SURUM = "docentlik-v4";
 var DOSYALAR = [
   "./",
   "index.html",
@@ -9,6 +10,7 @@ var DOSYALAR = [
   "js/motor.js",
   "js/iceaktar.js",
   "js/atif.js",
+  "js/depo.js",
   "gizlilik.html",
   "manifest.webmanifest",
   "icons/icon-192.png",

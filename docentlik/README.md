@@ -14,7 +14,22 @@ Uygulama derleme gerektirmeyen bir PWA'dır (HTML, CSS, JavaScript modülleri) v
 - **Aktar:** ORCID, OpenAlex, DergiPark/DOI listesi, Google Scholar (BibTeX, RIS, CSV), Excel/CSV ve Doçentlik Bilgi Sistemi ekran görüntüsü.
 - **Profil:** doktora yılı, bilim alanı, yabancı uyruk/denklik seçeneği, eğitim-öğretim bilgisi, JSON yedek alma ve geri yükleme, CSV dışa aktarma, verileri silme.
 - **Paylaş:** üst çubuktaki ve Hakkında sayfasındaki düğme uygulamanın adresini telefonun paylaşım menüsüyle gönderir.
-- **Hakkında:** geliştirici, diğer uygulamalar, gizlilik.
+- **Hakkında:** geliştirici, kriterler rehberi (docentlikdefteri.wordpress.com), diğer uygulamalar, gizlilik.
+
+## Kayıtların korunması
+
+Veriler `localStorage` içinde `docentlik-defteri` anahtarında durur. Bu anahtar ve veri biçimi sürümler arasında değişmez. `js/depo.js` asıl veriye yazmaz, yanına ek anahtarlar koyar:
+
+- Uygulama yeni bir sürümle ilk açıldığında asıl verinin dokunulmamış kopyası `docentlik-defteri-onceki` anahtarına alınır. Profil sayfasından geri yüklenebilir, geri yüklerken şimdiki veri de kopya olarak saklanır.
+- Boş ya da bozuk veri, dolu bir kopyanın üstüne yazılmaz. Yedek dosyası yüklenirken de şimdiki veri önce kopyaya alınır.
+- "Tüm verileri sil" kopyayı da siler, çünkü kullanıcı verinin telefonda kalmamasını istemiştir.
+- İlk kayıtla birlikte tarayıcıdan kalıcı saklama (`navigator.storage.persist`) istenir, böylece yer darlığında tarayıcı kayıtları kendiliğinden silmez.
+- En az beş kayıt varsa ve 30 günden uzun süredir yedek indirilmediyse Özet sayfası yedek hatırlatır.
+- Service worker yalnızca `docentlik-` ile başlayan dosya önbelleklerini yeniler, `localStorage` verisine dokunmaz.
+
+## Arama motorları
+
+`index.html` başlık, açıklama, Open Graph ve Twitter etiketlerini, `WebApplication` yapılandırılmış verisini ve JavaScript çalışmadan okunabilen bir tanıtım metnini taşır. Paylaşım görseli `icons/paylasim.png`, site haritası `sitemap.xml` dosyasıdır. GitHub Pages proje sitelerinde `robots.txt` alan adının köküne konamadığı için site haritası Google Search Console'dan elle bildirilir.
 
 ## Puanlama kuralları (Tablo 11)
 

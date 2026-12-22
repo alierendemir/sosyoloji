@@ -104,7 +104,7 @@ main { max-width: 760px; margin: 0 auto; padding: 1rem; outline: none; }
 
 label { display: block; font-weight: 600; margin: .75rem 0 .3rem; font-size: .95rem; }
 .ipucu { font-weight: 400; color: var(--soluk); font-size: .85rem; }
-input[type=text], input[type=number], input[type=search], select, textarea {
+input[type=text], input[type=number], input[type=search], input:not([type]), select, textarea {
   width: 100%; font: inherit; color: var(--metin); background: var(--yuzey);
   border: 1px solid var(--cizgi); border-radius: 10px; padding: .6rem .7rem; min-height: 44px;
 }
@@ -190,3 +190,7 @@ details summary { cursor: pointer; font-weight: 600; }
   body { padding: 0; background: #fff; color: #000; }
   .kart { box-shadow: none; break-inside: avoid; }
 }
+
+.yedek-hatirlat { border-left: 4px solid var(--vurgu); }
+.otomatik-kopya { margin-top: 1rem; padding-top: .9rem; border-top: 1px solid var(--yuzey-2); }
+.otomatik-kopya p { margin: .3rem 0 0; font-size: .9rem; }

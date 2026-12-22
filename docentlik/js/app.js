@@ -2,9 +2,11 @@
 import { hesapla, bentBul, eksikAlanlar, donemTahmin, SECENEKLER, bicim, yayinMi, OZEL_ILETISIM_ALANLARI } from "./motor.js";
 import * as ia from "./iceaktar.js";
 import * as at from "./atif.js";
+import * as depo from "./depo.js";
 
-const SURUM = "1.1.0";
-const ANAHTAR = "docentlik-defteri";
+const SURUM = "1.2.0";
+const ANAHTAR = depo.ANAHTAR; /* "docentlik-defteri": anahtar ve veri biçimi değişmez */
+const REHBER = "https://docentlikdefteri.wordpress.com/";
 const sayfa = document.getElementById("sayfa");
 
 const TUR_ADLARI = {
@@ -55,8 +57,18 @@ function yukle() {
   } catch (e) { /* bozuk veri yok sayılır */ }
   return bosVeri();
 }
+/* Yeni sürüme geçerken önce asıl verinin kopyası alınır, asıl veriye dokunulmaz. */
+const surumGecisi = depo.surumKopyasiAl(localStorage, SURUM, new Date().toISOString().slice(0, 10));
 let veri = yukle();
+
+/* Tarayıcıdan verilerin kalıcı saklanmasını iste. Böylece yer darlığında tarayıcı kayıtları kendiliğinden silmez. */
+function kaliciSaklamaIste() {
+  if (!veri.kayitlar.length || !navigator.storage || !navigator.storage.persist) return;
+  navigator.storage.persisted().then(function (kalici) { if (!kalici) return navigator.storage.persist(); }).catch(function () { /* desteklenmiyor */ });
+}
+kaliciSaklamaIste();
 function kaydet() {
+  if (veri.kayitlar.length === 1) kaliciSaklamaIste();
   try { localStorage.setItem(ANAHTAR, JSON.stringify(veri)); }
   catch (e) { bildir("Kaydedilemedi. Telefonun depolama alanı dolmuş olabilir."); }
 }
@@ -116,7 +128,8 @@ function kayitBasligi(k) {
   if (k.baslik) return k.baslik;
   if (k.atifYapan && k.atifYapan.trdizinId) return "TR Dizin yayını (no. " + k.atifYapan.trdizinId + ")";
   const liste = SECENEKLER[k.tur];
-  return secenekAdi(liste, k.alt) || TUR_ADLARI[k.tur] || "Kayıt";
+  const ad = secenekAdi(liste, k.alt) || TUR_ADLARI[k.tur] || "Kayıt";
+  return k.tur === "atif" && !k.atifYapan && k.adet > 1 ? ad + " · " + k.adet + " atıf" : ad;
 }
 
 function atifAlanAdi(k) {
@@ -183,12 +196,20 @@ function ozetSayfasi() {
   }
   if (bos) {
     h += '<div class="kart"><h1>Doçentlik Defteri</h1><p>Yayınlarınızı ve akademik faaliyetlerinizi bu deftere yazın. Uygulama ÜAK Tablo 11\'e göre puanınızı, tavanları ve zorunlu koşulları hesaplar. Üyelik yoktur, her şey bu telefonda kalır.</p>' +
-      '<div class="dugmeler"><a class="dugme" href="#/ekle">Eser ekle</a><a class="dugme ikincil" href="#/aktar">ORCID, Scholar ya da Excel\'den aktar</a></div></div>';
+      '<div class="dugmeler"><a class="dugme" href="#/ekle">Eser ekle</a><a class="dugme ikincil" href="#/aktar">ORCID, Scholar ya da Excel\'den aktar</a></div>' +
+      '<p class="soluk" style="margin-top:.8rem">Kriterleri sade bir dille okumak için <a href="' + REHBER + '" target="_blank" rel="noopener">Doçentlik Defteri rehberine</a> bakabilirsiniz.</p></div>';
   }
   h += '<div class="kart"><div class="gostergeler">' + halka(s.toplam, 100, "Toplam puan") + halka(s.doktoraSonrasi, 90, "Doktora sonrası") + '</div></div>';
   h += s.basvuruyaHazir
     ? '<div class="durum-serit tamam">Bütün koşullar sağlanıyor. Başvuru öncesinde eserlerin bilim alanınızla ilgisini ve dizin bilgilerini bir kez daha gözden geçirin.</div>'
     : '<div class="durum-serit eksik">' + s.eksikler.length + " koşul henüz sağlanmıyor. Ayrıntılar aşağıda.</div>";
+
+  const hatirlat = depo.yedekHatirlatmasi(localStorage, veri.kayitlar.length, bugun());
+  if (hatirlat) {
+    h += '<div class="kart yedek-hatirlat"><strong>' + (hatirlat.hic ? "Henüz yedek almadınız." : "Son yedeğinizin üstünden " + hatirlat.gun + " gün geçti.") + '</strong>' +
+      '<p class="soluk">Kayıtlarınız bu telefonda duruyor. Telefon değişirse ya da tarayıcı verileri silinirse yedek dosyasıyla hepsini geri getirebilirsiniz.</p>' +
+      '<div class="dugmeler"><button class="dugme kucuk" id="ozet-yedek">Yedeği indir</button></div></div>';
+  }
 
   if (s.bekleyen.length) {
     h += '<div class="kart"><span class="rozet uyari">Onay bekliyor</span> <strong>' + s.bekleyen.length + ' içe aktarılmış eser</strong> puana katılmadı. Dizin, yazar sayısı ve dönem bilgisini onaylayınca hesaba girer.<div class="dugmeler"><a class="dugme kucuk" href="#/eserler" data-suzgec="bekleyen">Onaylamaya başla</a></div></div>';
@@ -217,6 +238,8 @@ function ozetSayfasi() {
   sayfa.innerHTML = h;
   const y = document.getElementById("yazdir");
   if (y) y.onclick = function () { window.print(); };
+  const oy = document.getElementById("ozet-yedek");
+  if (oy) oy.onclick = function () { yedekIndir(); ozetSayfasi(); };
   sayfa.querySelectorAll("[data-suzgec]").forEach(function (a) { a.addEventListener("click", function () { suzgec = a.getAttribute("data-suzgec"); }); });
 }
 
@@ -807,8 +830,8 @@ function profilSayfasi() {
 
   h += '<div class="kart"><h2 style="margin-top:0">Yedekleme</h2><p>Verileriniz yalnızca bu telefonda durur. Telefon değiştirirken ya da tarayıcı verilerini silmeden önce yedek alın.</p>' +
     '<div class="dugmeler"><button class="dugme" id="yedek-al">Yedeği indir</button><label class="dugme ikincil" style="margin:0">Yedekten geri yükle<input type="file" id="yedek-yukle" accept=".json,application/json" hidden></label></div>' +
-    '<div class="dugmeler"><button class="dugme ikincil" id="csv-al">Eserleri Excel için indir (CSV)</button></div></div>';
-  h += '<div class="kart"><h2 style="margin-top:0">Verileri sil</h2><p class="soluk">Bütün eserler ve profil bilgileri bu telefondan silinir.</p><div class="dugmeler"><button class="dugme tehlike" id="hepsini-sil">Tüm verileri sil</button></div></div>';
+    '<div class="dugmeler"><button class="dugme ikincil" id="csv-al">Eserleri Excel için indir (CSV)</button></div>' + kopyaKarti() + "</div>";
+  h += '<div class="kart"><h2 style="margin-top:0">Verileri sil</h2><p class="soluk">Bütün eserler, profil bilgileri ve otomatik kopya bu telefondan silinir.</p><div class="dugmeler"><button class="dugme tehlike" id="hepsini-sil">Tüm verileri sil</button></div></div>';
   sayfa.innerHTML = h;
 
   const form = document.getElementById("profil");
@@ -822,8 +845,13 @@ function profilSayfasi() {
     p.egitim.kadro2yil = form.elements.kadro2yil.checked;
     kaydet();
   });
-  document.getElementById("yedek-al").onclick = function () {
-    dosyaIndir("docentlik-defteri-yedek-" + bugun() + ".json", JSON.stringify(Object.assign({ uygulama: "Doçentlik Defteri", tarih: bugun() }, veri), null, 2), "application/json");
+  document.getElementById("yedek-al").onclick = yedekIndir;
+  const kg = document.getElementById("kopya-geri");
+  if (kg) kg.onclick = function () {
+    const k = depo.kopyaBilgisi(localStorage);
+    if (!k || !confirm("Otomatik kopyadaki " + k.kayitSayisi + " kayıt geri yüklensin mi? Şimdiki kayıtlarınız silinmez, onlar da otomatik kopya olarak saklanır.")) return;
+    if (depo.kopyayiGeriYukle(localStorage, bugun())) { veri = yukle(); bildir("Otomatik kopya geri yüklendi."); profilSayfasi(); }
+    else bildir("Kopya geri yüklenemedi.");
   };
   document.getElementById("yedek-yukle").onchange = async function (e) {
     const f = e.target.files[0]; e.target.value = "";
@@ -831,7 +859,8 @@ function profilSayfasi() {
     try {
       const v = JSON.parse(await dosyaOku(f, false));
       if (!v || !Array.isArray(v.kayitlar)) throw new Error("Bu dosya bir Doçentlik Defteri yedeği gibi görünmüyor");
-      if (!confirm("Yedekteki " + v.kayitlar.length + " kayıt bu telefondaki verilerin yerine geçsin mi?")) return;
+      if (!confirm("Yedekteki " + v.kayitlar.length + " kayıt bu telefondaki verilerin yerine geçsin mi? Şimdiki kayıtlarınız otomatik kopya olarak saklanır.")) return;
+      depo.simdikiniSakla(localStorage, bugun(), "yedek yüklenmeden önceki hâl");
       localStorage.setItem(ANAHTAR, JSON.stringify({ surum: 1, profil: v.profil || {}, kayitlar: v.kayitlar }));
       veri = yukle();
       bildir("Yedek geri yüklendi.");
@@ -842,11 +871,23 @@ function profilSayfasi() {
   document.getElementById("hepsini-sil").onclick = function () {
     if (!confirm("Bütün veriler silinsin mi? Bu işlem geri alınamaz.")) return;
     if (!confirm("Yedek aldıysanız devam edin. Silinsin mi?")) return;
-    localStorage.removeItem(ANAHTAR);
+    depo.hepsiniSil(localStorage);
     veri = bosVeri();
     bildir("Veriler silindi.");
     location.hash = "#/";
   };
+}
+
+function yedekIndir() {
+  dosyaIndir("docentlik-defteri-yedek-" + bugun() + ".json", JSON.stringify(Object.assign({ uygulama: "Doçentlik Defteri", tarih: bugun() }, veri), null, 2), "application/json");
+  depo.yedekAlindi(localStorage, bugun());
+}
+
+function kopyaKarti() {
+  const k = depo.kopyaBilgisi(localStorage);
+  if (!k) return "";
+  return '<div class="otomatik-kopya"><strong>Otomatik kopya</strong><p class="soluk">Uygulama her güncellendiğinde kayıtlarınızın bir kopyası bu telefonda ayrıca saklanır. Son kopya: ' +
+    esc(k.tarih ? k.tarih.split("-").reverse().join(".") : "tarih yok") + ", " + k.kayitSayisi + " kayıt (" + esc(k.surum) + ').</p><div class="dugmeler"><button class="dugme ikincil kucuk" id="kopya-geri">Bu kopyayı geri yükle</button></div></div>';
 }
 
 function eserlerCsv() {
@@ -875,7 +916,9 @@ function hakkindaSayfasi() {
     '<div class="dugmeler"><button class="dugme ikincil" id="paylas-hakkinda">Uygulamayı paylaş</button></div>' +
     '<div class="dugmeler" id="kurulum-alani"></div></div>';
 
-  h += '<div class="kart"><h2 style="margin-top:0">Gizlilik</h2><p>Üyelik yoktur. Bütün kayıtlar yalnızca bu cihazda tutulur ve hiçbir sunucuya gönderilmez. İçe aktarma sırasında yalnızca yazdığınız ORCID numarası ya da DOI\'ler ORCID, Crossref, OpenAlex ve TR Dizin\'e iletilir. Excel ve ekran görüntüsü dosyaları telefonda okunur.</p><p><a href="gizlilik.html">Gizlilik politikası</a></p></div>';
+  h += '<div class="kart"><h2 style="margin-top:0">Kriterler rehberi</h2><p>Tablo 11\'in maddeleri, zorunlu koşullar ve atıf kuralları sade bir dille <a href="' + REHBER + '" target="_blank" rel="noopener">docentlikdefteri.wordpress.com</a> adresinde anlatılıyor.</p></div>';
+
+  h += '<div class="kart"><h2 style="margin-top:0">Gizlilik</h2><p>Üyelik yoktur. Bütün kayıtlar yalnızca bu cihazda tutulur ve hiçbir sunucuya gönderilmez. Uygulama güncellendiğinde kayıtlar korunur ve bir kopyaları yine bu cihazda saklanır. İçe aktarma sırasında yalnızca yazdığınız ORCID numarası ya da DOI\'ler ORCID, Crossref, OpenAlex ve TR Dizin\'e iletilir. Excel ve ekran görüntüsü dosyaları telefonda okunur.</p><p><a href="gizlilik.html">Gizlilik politikası</a></p></div>';
 
   h += '<div class="kart"><h2 style="margin-top:0">Geliştiren</h2><p><strong>' + esc(GELISTIRICI.ad) + "</strong></p><div class=\"dugmeler\">" +
     GELISTIRICI.baglantilar.map(function (b) { return '<a class="dugme ikincil kucuk" href="' + esc(b[1]) + '" target="_blank" rel="noopener">' + esc(b[0]) + "</a>"; }).join("") + "</div></div>";
@@ -931,6 +974,9 @@ window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault()
 
 if ("serviceWorker" in navigator && location.protocol !== "file:") {
   navigator.serviceWorker.register("sw.js").catch(function () { /* çevrimdışı önbellek isteğe bağlıdır */ });
+}
+if (surumGecisi.kayitSayisi > 0) {
+  setTimeout(function () { bildir("Sürüm " + SURUM + " yüklendi. " + surumGecisi.kayitSayisi + " kaydınız yerinde."); }, 600);
 }
 
 ciz();
