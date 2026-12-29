@@ -330,3 +330,8 @@ fieldset.secim-liste legend { font-weight: 600; padding: 0 6px; }
 .harita-lejant .nokta { display: inline-block; width: 11px; height: 11px; border-radius: 50%; border: 2px solid var(--vurgu); margin-right: 5px; vertical-align: -1px; }
 .harita-lejant .d-kuramci-n { background: var(--vurgu-acik); }
 .harita-lejant .d-kavram-n { background: var(--yuzey); }
+
+/* Hareket azaltma tercihi olan okurlar için geçiş ve canlandırmalar kısaltılır */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
