@@ -531,12 +531,12 @@
       "<li>" + KR.length + " kuramcı için temel fikirler, eserler ve tez önerileri</li>" +
       "<li>" + MK.length + " Türkçe makale (künyeler DergiPark üzerindeki makale sayfalarından doğrulanmıştır)</li>" +
       "<li>Kısa testler, aralıklı tekrar, ders paketleri, kavram haritası, dört sosyoloji oyunu, tez yazım rehberi ve APA atıf oluşturucu</li></ul></div>" +
-      '<div class="bolum"><h2>Gizlilik</h2><p>Uygulama hiçbir kişisel veri toplamaz, hesap istemez ve reklam içermez. Okuma listen, test sonucun ve kütüphanedeki kitaplığın yalnızca cihazındaki tarayıcı belleğinde tutulur ve hiçbir sunucuya gönderilmez. Kitap kapakları Open Library\'nin kapak servisinden yüklenir. Makale bağlantılarına dokunduğunda ilgili dergi sayfası tarayıcında açılır.</p>' +
+      '<div class="bolum"><h2>Gizlilik</h2><p>Uygulama hiçbir kişisel veri toplamaz, hesap istemez ve reklam içermez. Kaç kişinin kullandığını görmek için uygulama her açılışta GoatCounter’a çerez ve kimlik içermeyen anonim bir sayım gönderir, kayıtların bu sayıma girmez. Okuma listen, test sonucun ve kütüphanedeki kitaplığın yalnızca cihazındaki tarayıcı belleğinde tutulur ve hiçbir sunucuya gönderilmez. Kitap kapakları Open Library\'nin kapak servisinden yüklenir. Makale bağlantılarına dokunduğunda ilgili dergi sayfası tarayıcında açılır.</p>' +
       '<p><a href="gizlilik.html">Gizlilik politikasının tamamı</a></p></div>' +
       '<div class="bolum"><h2>Kaynaklar hakkında not</h2><p>Kuramcıların eserlerinde özgün ad ve ilk yayın yılı verilmiştir. Türkçe baskılar için yayınevi ve yıl bilgisi baskıya göre değiştiğinden kaynakçana elindeki baskının künyesini yazman önerilir. Makale özetleri makalelerin kendi özetlerine dayanarak hazırlanmış kısa tanıtımlardır.</p></div>' +
       '<div class="bolum" data-aed-uygulamalar="sosyoloji"></div>' +
       '<div class="bolum"><h2>Görünüm</h2><div class="dugme-sira"><button class="dugme" data-tema="">Sistem</button><button class="dugme" data-tema="light">Açık</button><button class="dugme" data-tema="dark">Koyu</button></div></div>' +
-      '<p class="alt-not">Sürüm 2.4 · © 2026 Ali Eren Demir · <a href="#/yonetim">Yönetici</a></p>';
+      '<p class="alt-not">Sürüm 2.5 · © 2026 Ali Eren Demir · <a href="#/yonetim">Yönetici</a></p>';
   }
   function hakkindaBagla() {
     var pd = document.getElementById("paylas");

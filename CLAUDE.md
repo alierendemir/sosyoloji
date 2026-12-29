@@ -3,7 +3,7 @@
 Bu depo Ali Eren Demir'in "Sosyoloji Cebimde" uygulamasıdır. Yeni bir oturumda bu dosyayı okuyan Claude, önceki sohbetin bilgisine ihtiyaç duymadan çalışmayı sürdürebilmelidir.
 
 ## Uygulama
-- `app/` klasöründe derleme gerektirmeyen bir PWA (HTML, CSS, JavaScript). Veri toplamaz, çevrimdışı çalışır.
+- `app/` klasöründe derleme gerektirmeyen bir PWA (HTML, CSS, JavaScript). Kişisel veri toplamaz, çevrimdışı çalışır. `app/aed-sayac.js` her açılışta GoatCounter'a çerezsiz, anonim bir sayım gönderir (panel: alierendemir.goatcounter.com). Bu dosya dokuz uygulamada aynıdır ve yerel depolamaya dokunmaz.
 - Yayın adresi: https://alierendemir.github.io/sosyoloji/ . `main` dalına giren her `app/` değişikliği `.github/workflows/pages.yml` ile otomatik yayınlanır.
 - Veri dosyaları: `app/data/kuramcilar.js`, `kavramlar.js`, `makaleler.js`, `rehber.js`, `haftalik.js`
 - Diğer dosyalar: `app/app.js` (sayfalar), `app/oyunlar.js` (dört oyun), `app/kurulum.js` (İndir penceresi), `app/sw.js` (önbellek)

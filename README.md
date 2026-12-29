@@ -4,7 +4,7 @@ Geliştiren: **Ali Eren Demir**
 
 **Uygulamayı aç:** https://alierendemir.github.io/sosyoloji/
 
-Sosyoloji kavramları, kuramcılar, künyesi doğrulanmış Türkçe makaleler, kısa testler ve tez yazım rehberi içeren ücretsiz, çevrimdışı çalışan ve veri toplamayan bir öğrenme uygulaması.
+Sosyoloji kavramları, kuramcılar, künyesi doğrulanmış Türkçe makaleler, kısa testler ve tez yazım rehberi içeren ücretsiz, çevrimdışı çalışan ve kişisel veri toplamayan bir öğrenme uygulaması. Kaç kişinin kullandığı GoatCounter ile çerezsiz ve anonim olarak sayılır (`app/aed-sayac.js`).
 
 - Uygulama dosyaları: `app/`
 - Google Play yayın adımları: [PLAY_STORE_REHBERI.md](PLAY_STORE_REHBERI.md)
