@@ -51,7 +51,7 @@
   function adim(no, metin) { return '<div class="indir-adim"><span class="indir-no">' + no + "</span><div>" + metin + "</div></div>"; }
 
   function icerik() {
-    var ust = '<div class="indir-ust"><img src="icons/icon-192.png" alt=""><div><h2>Sosyoloji Cebimde</h2><div class="indir-not">Ücretsiz · Reklamsız · Veri toplamaz</div></div></div>';
+    var ust = '<div class="indir-ust"><img src="icons/icon-192.png" alt=""><div><h2>Sosyoloji Cebimde</h2><div class="indir-not">Ücretsiz · Reklamsız · Kişisel veri toplamaz</div></div></div>';
     if (uygulamaIci && android) {
       return ust + "<p>Uygulamayı telefonuna kurmak için sayfayı Chrome'da açman gerekiyor.</p>" +
         '<button class="dugme ana" id="indir-chrome">Chrome\'da aç ve indir</button>' +

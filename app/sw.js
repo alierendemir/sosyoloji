@@ -1,5 +1,5 @@
 /* Çevrimdışı çalışma için önbellek. Aynı adreste Türkü Defteri de yayınlandığı için yalnızca "sosyoloji-" ile başlayan eski önbellekler silinir. Önce ağdan güncel dosya istenir, internet yoksa önbellekteki kopya kullanılır. İçerik güncellendiğinde SURUM değerini artır. */
-var SURUM = "sosyoloji-v14";
+var SURUM = "sosyoloji-v15";
 var DOSYALAR = [
   "./",
   "index.html",
@@ -11,6 +11,7 @@ var DOSYALAR = [
   "yonetim.js",
   "ogren.js",
   "aed-uygulamalar.js",
+  "aed-sayac.js",
   "data/kutuphane/katalog.json",
   "gizlilik.html",
   "manifest.webmanifest",
